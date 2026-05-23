@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anniversary Calculator — Next Anniversary Date &amp; Days Left | CalcHub</title>
+  <meta name="description" content="Free anniversary calculator. Find out when your next anniversary is, how many days are left, and the traditional gift for each anniversary year.">
+  <link rel="canonical" href="https://calchub.com/tools/anniversary-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Tools</a></li><li>Anniversary Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Anniversary Calculator</h1>
+        <p class="text-muted mb-3">Find your next anniversary date, days remaining, and traditional anniversary gift theme.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate Anniversary</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="ann-date">Anniversary Date (original event date)</label>
+              <input type="date" class="form-control" id="ann-date">
+              <span class="error-msg" id="ann-date-err"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ann-type">Event Type</label>
+              <select class="form-control" id="ann-type">
+                <option value="Wedding">Wedding Anniversary</option>
+                <option value="Work">Work Anniversary</option>
+                <option value="Relationship">Relationship Anniversary</option>
+                <option value="Founding">Company / Founding</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcAnn()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetAnn()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Anniversary Details</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Years Completed</div>
+                  <div class="r-value" id="r-years">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Next Anniversary</div>
+                  <div class="r-value" id="r-next">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Days Until Next</div>
+                  <div class="r-value" id="r-days">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Next Anniversary Year</div>
+                  <div class="r-value" id="r-next-year">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Days Together</div>
+                  <div class="r-value" id="r-total-days">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Traditional Gift</div>
+                  <div class="r-value" id="r-gift">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>Traditional Wedding Anniversary Gifts</h2>
+          <table class="info-table">
+            <thead><tr><th>Year</th><th>Traditional Gift</th><th>Year</th><th>Traditional Gift</th></tr></thead>
+            <tbody>
+              <tr><td>1st</td><td>Paper</td><td>10th</td><td>Tin/Aluminum</td></tr>
+              <tr><td>2nd</td><td>Cotton</td><td>15th</td><td>Crystal</td></tr>
+              <tr><td>3rd</td><td>Leather</td><td>20th</td><td>China</td></tr>
+              <tr><td>4th</td><td>Linen/Silk</td><td>25th</td><td>Silver</td></tr>
+              <tr><td>5th</td><td>Wood</td><td>30th</td><td>Pearl</td></tr>
+              <tr><td>6th</td><td>Candy/Iron</td><td>40th</td><td>Ruby</td></tr>
+              <tr><td>7th</td><td>Wool/Copper</td><td>50th</td><td>Gold</td></tr>
+              <tr><td>8th</td><td>Pottery</td><td>60th</td><td>Diamond</td></tr>
+              <tr><td>9th</td><td>Pottery/Willow</td><td>75th</td><td>Diamond/Gold</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="date-difference-calculator.html">Date Difference Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Tools</div>
+          <ul class="sidebar-list">
+            <li><a href="anniversary-calculator.html">Anniversary</a></li>
+            <li><a href="date-difference-calculator.html">Date Difference</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="time-duration-calculator.html">Time Duration</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+const GIFTS = {
+  1:'Paper', 2:'Cotton', 3:'Leather', 4:'Linen/Silk', 5:'Wood',
+  6:'Candy/Iron', 7:'Wool/Copper', 8:'Pottery', 9:'Pottery/Willow', 10:'Tin/Aluminum',
+  11:'Steel', 12:'Silk/Linen', 13:'Lace', 14:'Ivory', 15:'Crystal',
+  20:'China', 25:'Silver', 30:'Pearl', 35:'Coral', 40:'Ruby',
+  45:'Sapphire', 50:'Gold', 55:'Emerald', 60:'Diamond', 75:'Diamond/Gold'
+};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function calcAnn() {
+  const dateEl = document.getElementById('ann-date');
+  const errEl  = document.getElementById('ann-date-err');
+  errEl.classList.remove('show');
+  if (!dateEl.value) { errEl.textContent='Please select the event date.'; errEl.classList.add('show'); return; }
+
+  const orig  = new Date(dateEl.value);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  if (orig >= today) { errEl.textContent='Date must be in the past.'; errEl.classList.add('show'); return; }
+
+  const yearsCompleted = today.getFullYear() - orig.getFullYear() -
+    (today.getMonth() < orig.getMonth() || (today.getMonth()===orig.getMonth() && today.getDate() < orig.getDate()) ? 1 : 0);
+  const nextYear = yearsCompleted + 1;
+
+  const nextAnn = new Date(today.getFullYear(), orig.getMonth(), orig.getDate());
+  if (nextAnn <= today) nextAnn.setFullYear(nextAnn.getFullYear() + 1);
+  const daysLeft = Math.ceil((nextAnn - today) / (1000*60*60*24));
+
+  const totalDays = Math.round((today - orig) / (1000*60*60*24));
+
+  // Find gift for next year
+  const giftKeys = Object.keys(GIFTS).map(Number).sort(function(a,b){return a-b;});
+  let gift = '—';
+  for (let i = giftKeys.length-1; i >= 0; i--) {
+    if (nextYear >= giftKeys[i]) { gift = GIFTS[giftKeys[i]]; break; }
+  }
+  if (GIFTS[nextYear]) gift = GIFTS[nextYear];
+
+  setText('r-years',      yearsCompleted + ' years');
+  setText('r-next',       MONTHS[nextAnn.getMonth()] + ' ' + nextAnn.getDate() + ', ' + nextAnn.getFullYear());
+  setText('r-days',       daysLeft + (daysLeft===1?' day':' days'));
+  setText('r-next-year',  nextYear + (nextYear===1?'st':nextYear===2?'nd':nextYear===3?'rd':'th') + ' Anniversary');
+  setText('r-total-days', fmtNum(totalDays) + ' days');
+  setText('r-gift',       gift);
+  showResult();
+}
+
+function resetAnn() {
+  document.getElementById('ann-date').value='';
+  document.getElementById('ann-date-err').classList.remove('show');
+  hideResult();
+}
+</script>
+</body>
+</html>

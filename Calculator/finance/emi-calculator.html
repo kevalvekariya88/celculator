@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMI Calculator — Calculate Monthly Loan EMI Online | CalcHub</title>
+  <meta name="description" content="Free EMI calculator. Calculate your monthly EMI for home loan, car loan, or personal loan. See total interest paid and repayment schedule instantly.">
+  <meta property="og:title" content="EMI Calculator — CalcHub">
+  <meta property="og:description" content="Calculate your monthly loan EMI instantly. Free and accurate.">
+  <link rel="canonical" href="https://calchub.com/finance/emi-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EMI Calculator","description":"Calculate monthly EMI for home, car, or personal loans","applicationCategory":"FinanceApplication","operatingSystem":"Web","isAccessibleForFree":true}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container">
+    <ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>EMI Calculator</li></ol>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div>
+</div>
+
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+
+      <!-- Main column -->
+      <div>
+        <h1>EMI Calculator</h1>
+        <p class="text-muted mb-3">Calculate your Equated Monthly Instalment (EMI) for any loan — home, car, or personal.</p>
+
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate Your EMI</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="principal">Loan Amount <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="principal" placeholder="500000" min="1000" max="100000000">
+                <span class="input-unit">₹</span>
+              </div>
+              <span class="error-msg" id="principal-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="rate">Interest Rate <span class="hint">(% per year)</span></label>
+                <div class="input-group">
+                  <input type="number" id="rate" placeholder="8.5" min="0.1" max="50" step="0.1">
+                  <span class="input-unit">% p.a.</span>
+                </div>
+                <span class="error-msg" id="rate-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tenure">Loan Tenure</label>
+                <div class="input-group">
+                  <input type="number" id="tenure" placeholder="20" min="1" max="360">
+                  <select id="tenure-type" style="border:none;background:#f5f5f5;padding:8px;outline:none;border-left:1px solid #e0e0e0;color:#616161;font-size:.88rem">
+                    <option value="years">Years</option>
+                    <option value="months">Months</option>
+                  </select>
+                </div>
+                <span class="error-msg" id="tenure-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcEMI()">Calculate EMI</button>
+              <button class="btn btn-secondary" onclick="resetEMI()">Reset</button>
+            </div>
+
+            <div class="result-section" id="result-section">
+              <div class="result-label">Your EMI Breakdown</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Monthly EMI</div>
+                  <div class="r-value" id="r-emi">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Principal Amount</div>
+                  <div class="r-value" id="r-principal">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Interest</div>
+                  <div class="r-value" id="r-interest">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Amount Payable</div>
+                  <div class="r-value" id="r-total">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Loan Tenure</div>
+                  <div class="r-value" id="r-tenure">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Interest to Principal</div>
+                  <div class="r-value" id="r-ratio">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>What is EMI?</h2>
+          <p>EMI stands for <strong>Equated Monthly Instalment</strong>. It is a fixed monthly payment that a borrower makes to the lender on a specified date each month. EMI consists of two parts: the principal repayment and the interest on the outstanding loan amount.</p>
+          <p>With each passing month, the interest component decreases and the principal component increases, while the total EMI remains constant throughout the loan tenure.</p>
+
+          <h3>EMI Formula</h3>
+          <div class="formula-box">
+            EMI = P × r × (1 + r)^n / [(1 + r)^n − 1]<br><br>
+            Where:<br>
+            P = Principal loan amount<br>
+            r = Monthly interest rate (Annual rate ÷ 12 ÷ 100)<br>
+            n = Number of monthly instalments (tenure in months)
+          </div>
+
+          <h3>Example Calculation</h3>
+          <p>For a loan of <strong>₹5,00,000</strong> at <strong>10% per annum</strong> for <strong>5 years</strong>:</p>
+          <ul>
+            <li>r = 10 ÷ 12 ÷ 100 = 0.00833</li>
+            <li>n = 5 × 12 = 60 months</li>
+            <li>EMI = 5,00,000 × 0.00833 × (1.00833)^60 / [(1.00833)^60 − 1]</li>
+            <li><strong>EMI ≈ ₹10,624 per month</strong></li>
+          </ul>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>Factors Affecting Your EMI</h2>
+          <table class="info-table">
+            <thead><tr><th>Factor</th><th>Effect on EMI</th></tr></thead>
+            <tbody>
+              <tr><td>Higher loan amount</td><td>EMI increases</td></tr>
+              <tr><td>Higher interest rate</td><td>EMI increases</td></tr>
+              <tr><td>Longer tenure</td><td>EMI decreases, total interest increases</td></tr>
+              <tr><td>Shorter tenure</td><td>EMI increases, total interest decreases</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>Frequently Asked Questions</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">What does EMI stand for?</div>
+              <div class="faq-answer">EMI stands for Equated Monthly Instalment. It is the fixed monthly payment you make to your lender to repay a loan over a fixed tenure.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Does the EMI amount change during the loan tenure?</div>
+              <div class="faq-answer">For fixed-rate loans, the EMI remains constant throughout the tenure. For floating-rate loans, the EMI may change if the interest rate changes.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">How can I reduce my EMI?</div>
+              <div class="faq-answer">You can reduce your EMI by: (1) choosing a longer loan tenure, (2) negotiating a lower interest rate, (3) making a larger down payment to reduce the loan amount, or (4) making part-prepayments when possible.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">What happens if I miss an EMI payment?</div>
+              <div class="faq-answer">Missing an EMI payment results in late payment fees, a negative impact on your credit score, and additional interest charges. Persistent defaults can lead to loan recovery proceedings.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Is the EMI calculated correctly for home loans?</div>
+              <div class="faq-answer">Yes, this EMI calculator uses the standard reducing-balance method used by all Indian banks. However, actual EMI may vary slightly due to processing fees, insurance, and rounding rules applied by your specific bank.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="home-loan-calculator.html">Home Loan EMI Calculator</a></li>
+            <li><a href="car-loan-calculator.html">Car Loan EMI Calculator</a></li>
+            <li><a href="personal-loan-calculator.html">Personal Loan EMI Calculator</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Finance Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+            <li><a href="rd-calculator.html">RD Calculator</a></li>
+            <li><a href="home-loan-calculator.html">Home Loan EMI</a></li>
+            <li><a href="car-loan-calculator.html">Car Loan EMI</a></li>
+            <li><a href="personal-loan-calculator.html">Personal Loan EMI</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+            <li><a href="simple-interest-calculator.html">Simple Interest</a></li>
+            <li><a href="gst-calculator.html">GST Calculator</a></li>
+            <li><a href="income-tax-calculator.html">Income Tax</a></li>
+          </ul>
+        </div>
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcEMI() {
+  const ok = validateForm([
+    {id:'principal', min:1000, max:100000000, label:'Loan amount'},
+    {id:'rate',      min:0.1,  max:50,        label:'Interest rate'},
+    {id:'tenure',    min:1,    max:360,        label:'Tenure'}
+  ]);
+  if (!ok) return;
+
+  const P = sf(document.getElementById('principal').value);
+  const annRate = sf(document.getElementById('rate').value);
+  const t = sf(document.getElementById('tenure').value);
+  const isYears = document.getElementById('tenure-type').value === 'years';
+  const n = isYears ? t * 12 : t;
+  const r = annRate / 12 / 100;
+
+  const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  const totalAmt = emi * n;
+  const totalInt = totalAmt - P;
+
+  setText('r-emi',      '₹ ' + fmtNum(emi));
+  setText('r-principal','₹ ' + fmtNum(P));
+  setText('r-interest', '₹ ' + fmtNum(totalInt));
+  setText('r-total',    '₹ ' + fmtNum(totalAmt));
+  setText('r-tenure',   n + ' months');
+  setText('r-ratio',    ((totalInt / P) * 100).toFixed(1) + '%');
+  showResult();
+}
+
+function resetEMI() {
+  ['principal','rate','tenure'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('is-error'); }
+    const err = document.getElementById(id + '-err');
+    if (err) err.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>

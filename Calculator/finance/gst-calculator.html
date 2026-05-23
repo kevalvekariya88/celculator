@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Calculator — Add or Remove GST from Amount | CalcHub</title>
+  <meta name="description" content="Free GST calculator India. Calculate GST-inclusive or GST-exclusive prices. Supports 5%, 12%, 18%, and 28% GST slabs.">
+  <link rel="canonical" href="https://calchub.com/finance/gst-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>GST Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>GST Calculator</h1>
+        <p class="text-muted mb-3">Quickly add GST to an amount or remove GST from a GST-inclusive price.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate GST</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="gst-amount">Amount <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="gst-amount" placeholder="10000" min="0.01">
+                <span class="input-unit">₹</span>
+              </div>
+              <span class="error-msg" id="gst-amount-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="gst-rate">GST Rate</label>
+                <select class="form-control" id="gst-rate">
+                  <option value="0">0% (Exempted)</option>
+                  <option value="5">5%</option>
+                  <option value="12">12%</option>
+                  <option value="18" selected>18%</option>
+                  <option value="28">28%</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="form-group" id="custom-rate-group" style="display:none">
+                <label class="form-label" for="gst-custom">Custom Rate <span class="hint">(%)</span></label>
+                <div class="input-group">
+                  <input type="number" id="gst-custom" placeholder="15" min="0.01" max="100" step="0.01">
+                  <span class="input-unit">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Calculation Type</label>
+              <div style="display:flex;gap:16px;margin-top:4px">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                  <input type="radio" name="gst-type" value="add" checked> Add GST (exclusive)
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                  <input type="radio" name="gst-type" value="remove"> Remove GST (inclusive)
+                </label>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcGST()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetGST()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">GST Calculation Results</div>
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="r-label">Original Amount (Pre-GST)</div>
+                  <div class="r-value" id="r-pre">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">CGST Amount</div>
+                  <div class="r-value" id="r-cgst">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">SGST Amount</div>
+                  <div class="r-value" id="r-sgst">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total GST</div>
+                  <div class="r-value" id="r-gst">—</div>
+                </div>
+                <div class="result-item highlight">
+                  <div class="r-label">Final Amount (With GST)</div>
+                  <div class="r-value" id="r-final">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>What is GST?</h2>
+          <p><strong>Goods and Services Tax (GST)</strong> is a comprehensive indirect tax levied on the supply of goods and services in India. It replaced multiple cascading taxes. GST has four main slabs: 5%, 12%, 18%, and 28%.</p>
+          <h3>GST Slabs at a Glance</h3>
+          <table class="info-table mt-2">
+            <thead><tr><th>GST Slab</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td>0%</td><td>Essential food items, medical services</td></tr>
+              <tr><td>5%</td><td>Packaged food, transport, economy hotels</td></tr>
+              <tr><td>12%</td><td>Processed food, business class air travel</td></tr>
+              <tr><td>18%</td><td>Most services, electronics, restaurants</td></tr>
+              <tr><td>28%</td><td>Luxury goods, automobiles, tobacco</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>FAQs</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">What is CGST and SGST?</div>
+              <div class="faq-answer">In intra-state transactions, GST is split equally between Central GST (CGST) and State GST (SGST). For example, on an 18% GST transaction, you pay 9% CGST + 9% SGST. For inter-state transactions, only IGST (Integrated GST) applies at the full rate.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">How do I calculate GST from an inclusive price?</div>
+              <div class="faq-answer">If a price is GST-inclusive: Original price = Inclusive price × 100 / (100 + GST%). For example, if a product costs ₹118 with 18% GST, the pre-GST price is 118 × 100/118 = ₹100. Use the "Remove GST" option in this calculator.</div>
+            </li>
+          </ul>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/discount-calculator.html">Discount Calculator</a></li>
+            <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Finance Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="gst-calculator.html">GST Calculator</a></li>
+            <li><a href="income-tax-calculator.html">Income Tax</a></li>
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+document.getElementById('gst-rate').addEventListener('change', function(){
+  document.getElementById('custom-rate-group').style.display = this.value==='custom' ? 'block' : 'none';
+});
+
+function calcGST() {
+  const amtEl = document.getElementById('gst-amount');
+  const amtErr = document.getElementById('gst-amount-err');
+  amtEl.classList.remove('is-error'); amtErr.classList.remove('show');
+  const amt = sf(amtEl.value);
+  if (!amtEl.value || amt <= 0) {
+    amtEl.classList.add('is-error'); amtErr.textContent='Enter a valid amount.'; amtErr.classList.add('show'); return;
+  }
+  let rateVal = document.getElementById('gst-rate').value;
+  let rate = rateVal === 'custom' ? sf(document.getElementById('gst-custom').value) : sf(rateVal);
+  const type = document.querySelector('input[name="gst-type"]:checked').value;
+  let pre, gstAmt, final;
+  if (type === 'add') {
+    pre = amt;
+    gstAmt = pre * rate / 100;
+    final = pre + gstAmt;
+  } else {
+    final = amt;
+    pre = final * 100 / (100 + rate);
+    gstAmt = final - pre;
+  }
+  const half = gstAmt / 2;
+  setText('r-pre',   '₹ ' + fmtNum(pre));
+  setText('r-cgst',  '₹ ' + fmtNum(half));
+  setText('r-sgst',  '₹ ' + fmtNum(half));
+  setText('r-gst',   '₹ ' + fmtNum(gstAmt));
+  setText('r-final', '₹ ' + fmtNum(final));
+  showResult();
+}
+function resetGST() {
+  document.getElementById('gst-amount').value='';
+  document.getElementById('gst-amount').classList.remove('is-error');
+  document.getElementById('gst-amount-err').classList.remove('show');
+  hideResult();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FD Calculator — Fixed Deposit Maturity Amount | CalcHub</title>
+  <meta name="description" content="Calculate your fixed deposit maturity amount and interest earned. Free FD calculator for simple and compound interest FDs.">
+  <link rel="canonical" href="https://calchub.com/finance/fd-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>FD Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>FD Calculator</h1>
+        <p class="text-muted mb-3">Calculate the maturity amount and total interest earned on your Fixed Deposit.</p>
+
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate FD Maturity</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="fd-amount">Principal Amount <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="fd-amount" placeholder="100000" min="1000">
+                <span class="input-unit">₹</span>
+              </div>
+              <span class="error-msg" id="fd-amount-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="fd-rate">Interest Rate <span class="hint">(% p.a.)</span></label>
+                <div class="input-group">
+                  <input type="number" id="fd-rate" placeholder="7.5" min="0.1" max="20" step="0.1">
+                  <span class="input-unit">% p.a.</span>
+                </div>
+                <span class="error-msg" id="fd-rate-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fd-years">Duration <span class="hint">(years)</span></label>
+                <div class="input-group">
+                  <input type="number" id="fd-years" placeholder="3" min="0.1" max="30" step="0.5">
+                  <span class="input-unit">Yrs</span>
+                </div>
+                <span class="error-msg" id="fd-years-err"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fd-compound">Compounding Frequency</label>
+              <select class="form-control" id="fd-compound">
+                <option value="4">Quarterly (default for most banks)</option>
+                <option value="12">Monthly</option>
+                <option value="2">Half-Yearly</option>
+                <option value="1">Yearly</option>
+              </select>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcFD()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetFD()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">FD Maturity Details</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Maturity Amount</div>
+                  <div class="r-value" id="r-maturity">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Principal Invested</div>
+                  <div class="r-value" id="r-principal">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Interest Earned</div>
+                  <div class="r-value" id="r-interest">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Effective Annual Rate</div>
+                  <div class="r-value" id="r-ear">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>What is a Fixed Deposit?</h2>
+          <p>A <strong>Fixed Deposit (FD)</strong> is a financial instrument offered by banks and NBFCs where you deposit a lump sum for a fixed tenure at a predetermined interest rate. FDs are one of the safest investment options in India, with returns guaranteed regardless of market conditions.</p>
+          <h3>FD Formula (Compound Interest)</h3>
+          <div class="formula-box">
+            A = P × (1 + r/n)^(n×t)<br><br>
+            Where:<br>
+            A = Maturity Amount<br>
+            P = Principal amount<br>
+            r = Annual interest rate (as decimal)<br>
+            n = Compounding frequency per year<br>
+            t = Tenure in years
+          </div>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>Frequently Asked Questions</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">How often do banks compound FD interest?</div>
+              <div class="faq-answer">Most Indian banks compound FD interest quarterly. Some banks offer monthly compounding for higher effective returns. The compounding frequency affects the total interest earned.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Is FD interest taxable?</div>
+              <div class="faq-answer">Yes. FD interest is taxable as per your income tax slab. Banks deduct TDS at 10% when interest exceeds ₹40,000 per year (₹50,000 for senior citizens). Submit Form 15G/15H if your income is below the taxable limit.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Can I withdraw my FD before maturity?</div>
+              <div class="faq-answer">Yes, most FDs allow premature withdrawal with a penalty (usually 0.5–1% reduction in the applicable interest rate). Some tax-saving FDs (5-year lock-in) cannot be broken prematurely.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="rd-calculator.html">RD Calculator</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="simple-interest-calculator.html">Simple Interest</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Finance Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+            <li><a href="rd-calculator.html">RD Calculator</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+            <li><a href="gst-calculator.html">GST Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcFD() {
+  if (!validateForm([
+    {id:'fd-amount', min:1000, label:'Principal'},
+    {id:'fd-rate',   min:0.1, max:20, label:'Interest rate'},
+    {id:'fd-years',  min:0.1, max:30, label:'Duration'}
+  ])) return;
+  const P = sf(document.getElementById('fd-amount').value);
+  const r = sf(document.getElementById('fd-rate').value) / 100;
+  const t = sf(document.getElementById('fd-years').value);
+  const n = sf(document.getElementById('fd-compound').value);
+  const A = P * Math.pow(1 + r / n, n * t);
+  const interest = A - P;
+  const ear = (Math.pow(1 + r / n, n) - 1) * 100;
+  setText('r-maturity',  '₹ ' + fmtNum(A));
+  setText('r-principal', '₹ ' + fmtNum(P));
+  setText('r-interest',  '₹ ' + fmtNum(interest));
+  setText('r-ear',       ear.toFixed(2) + '%');
+  showResult();
+}
+function resetFD() {
+  ['fd-amount','fd-rate','fd-years'].forEach(function(id){
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('is-error');}
+    const e=document.getElementById(id+'-err');if(e)e.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>

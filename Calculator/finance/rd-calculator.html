@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RD Calculator — Recurring Deposit Maturity Calculator | CalcHub</title>
+  <meta name="description" content="Free RD calculator to find out how much your recurring deposit will grow. Calculate maturity amount and total interest earned.">
+  <link rel="canonical" href="https://calchub.com/finance/rd-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>RD Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>RD Calculator</h1>
+        <p class="text-muted mb-3">Calculate the maturity value of your Recurring Deposit (RD) account.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate RD Maturity</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="rd-monthly">Monthly Deposit <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="rd-monthly" placeholder="5000" min="100" max="1000000">
+                <span class="input-unit">₹/mo</span>
+              </div>
+              <span class="error-msg" id="rd-monthly-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="rd-rate">Interest Rate <span class="hint">(% p.a.)</span></label>
+                <div class="input-group">
+                  <input type="number" id="rd-rate" placeholder="6.5" min="0.1" max="20" step="0.1">
+                  <span class="input-unit">% p.a.</span>
+                </div>
+                <span class="error-msg" id="rd-rate-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rd-years">Duration <span class="hint">(years)</span></label>
+                <div class="input-group">
+                  <input type="number" id="rd-years" placeholder="3" min="0.5" max="20" step="0.5">
+                  <span class="input-unit">Yrs</span>
+                </div>
+                <span class="error-msg" id="rd-years-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcRD()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetRD()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">RD Maturity Details</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Maturity Amount</div>
+                  <div class="r-value" id="r-maturity">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Deposited</div>
+                  <div class="r-value" id="r-deposited">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Interest Earned</div>
+                  <div class="r-value" id="r-interest">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+        <div class="content-section mb-3">
+          <h2>What is a Recurring Deposit?</h2>
+          <p>A <strong>Recurring Deposit (RD)</strong> is a special kind of term deposit offered by banks that helps you build savings through monthly fixed contributions. At the end of the tenure, you receive your total deposited amount plus the accumulated interest.</p>
+          <h3>RD Formula</h3>
+          <div class="formula-box">
+            M = R × [(1 + i)^n − 1] / (1 − (1 + i)^(-1/3))<br><br>
+            Simplified as per RBI quarterly compounding:<br>
+            M = R × n + R × n(n+1)/2 × r/1200<br><br>
+            Where: R = Monthly deposit, n = months, r = annual rate (%)
+          </div>
+        </div>
+        <div class="content-section mb-3">
+          <h2>FAQs</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">How is RD different from FD?</div>
+              <div class="faq-answer">In an FD, you invest a lump sum once. In an RD, you make small monthly deposits over a period. RD suits those who want to save regularly from their monthly income.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Is RD interest taxable?</div>
+              <div class="faq-answer">Yes. RD interest is added to your total income and taxed at your income tax slab rate. TDS applies if interest exceeds ₹40,000 per year (₹50,000 for senior citizens).</div>
+            </li>
+          </ul>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Finance Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+            <li><a href="rd-calculator.html">RD Calculator</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcRD() {
+  if (!validateForm([
+    {id:'rd-monthly', min:100,  label:'Monthly deposit'},
+    {id:'rd-rate',    min:0.1, max:20, label:'Interest rate'},
+    {id:'rd-years',   min:0.5, max:20, label:'Duration'}
+  ])) return;
+  const R = sf(document.getElementById('rd-monthly').value);
+  const r = sf(document.getElementById('rd-rate').value);
+  const t = sf(document.getElementById('rd-years').value);
+  const n = Math.round(t * 12);
+  // Standard RD maturity formula (quarterly compounding)
+  const i = r / 400; // quarterly rate
+  let M = 0;
+  for (let k = 1; k <= n; k++) {
+    const quarters = (n - k + 1) / 3;
+    M += R * Math.pow(1 + i, quarters);
+  }
+  const deposited = R * n;
+  const interest = M - deposited;
+  setText('r-maturity',  '₹ ' + fmtNum(M));
+  setText('r-deposited', '₹ ' + fmtNum(deposited));
+  setText('r-interest',  '₹ ' + fmtNum(interest));
+  showResult();
+}
+function resetRD() {
+  ['rd-monthly','rd-rate','rd-years'].forEach(function(id){
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('is-error');}
+    const e=document.getElementById(id+'-err');if(e)e.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>

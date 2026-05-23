@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main pages -->
+  <url><loc>https://calchub.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://calchub.com/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://calchub.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://calchub.com/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://calchub.com/disclaimer.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://calchub.com/terms-and-conditions.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://calchub.com/sitemap.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <!-- Category indexes -->
+  <url><loc>https://calchub.com/finance/index.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://calchub.com/math/index.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://calchub.com/health/index.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://calchub.com/tools/index.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <!-- Finance calculators -->
+  <url><loc>https://calchub.com/finance/emi-calculator.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://calchub.com/finance/sip-calculator.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://calchub.com/finance/fd-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://calchub.com/finance/rd-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://calchub.com/finance/loan-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://calchub.com/finance/home-loan-calculator.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://calchub.com/finance/car-loan-calculator.html</loc><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://calchub.com/finance/personal-loan-calculator.html</loc><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://calchub.com/finance/compound-interest-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://calchub.com/finance/simple-interest-calculator.html</loc><changefreq>monthly</changefreq><priority>0.78</priority></url>
+  <url><loc>https://calchub.com/finance/gst-calculator.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://calchub.com/finance/income-tax-calculator.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <!-- Math calculators -->
+  <url><loc>https://calchub.com/math/percentage-calculator.html</loc><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://calchub.com/math/average-calculator.html</loc><changefreq>monthly</changefreq><priority>0.78</priority></url>
+  <url><loc>https://calchub.com/math/profit-loss-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://calchub.com/math/discount-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://calchub.com/math/ratio-calculator.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://calchub.com/math/age-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <!-- Health calculators -->
+  <url><loc>https://calchub.com/health/bmi-calculator.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://calchub.com/health/calories-calculator.html</loc><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://calchub.com/health/bmr-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <!-- Tools -->
+  <url><loc>https://calchub.com/tools/scientific-calculator.html</loc><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://calchub.com/tools/date-difference-calculator.html</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://calchub.com/tools/time-duration-calculator.html</loc><changefreq>monthly</changefreq><priority>0.78</priority></url>
+  <url><loc>https://calchub.com/tools/anniversary-calculator.html</loc><changefreq>monthly</changefreq><priority>0.78</priority></url>
+  <!-- Blog -->
+  <url><loc>https://calchub.com/blog/index.html</loc><changefreq>weekly</changefreq><priority>0.80</priority></url>
+</urlset>

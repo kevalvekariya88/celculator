@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Duration Calculator — Add or Subtract Time | CalcHub</title>
+  <meta name="description" content="Free time duration calculator. Add or subtract hours, minutes, and seconds. Calculate elapsed time between two times.">
+  <link rel="canonical" href="https://calchub.com/tools/time-duration-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Tools</a></li><li>Time Duration Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Time Duration Calculator</h1>
+        <p class="text-muted mb-3">Calculate the duration between two times, or add/subtract a time duration.</p>
+
+        <!-- Time between two times -->
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Time Between Two Times</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="td-start">Start Time</label>
+                <input type="time" class="form-control" id="td-start" value="09:00">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="td-end">End Time</label>
+                <input type="time" class="form-control" id="td-end" value="17:30">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcTimeDiff()">Calculate Duration</button>
+              <button class="btn btn-secondary" onclick="resetTimeDiff()">Reset</button>
+            </div>
+            <div class="result-section" id="result1">
+              <div class="result-label">Duration</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Total Duration</div>
+                  <div class="r-value" id="r-duration">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">In Hours</div>
+                  <div class="r-value" id="r-hours">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">In Minutes</div>
+                  <div class="r-value" id="r-minutes">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add time -->
+        <div class="calc-box mt-2">
+          <div class="calc-box-header"><h2>Add / Subtract Hours and Minutes</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="at-start">Start Time</label>
+                <input type="time" class="form-control" id="at-start" value="10:00">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="at-op">Operation</label>
+                <select class="form-control" id="at-op">
+                  <option value="add">Add</option>
+                  <option value="sub">Subtract</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="at-h">Hours</label>
+                <input type="number" class="form-control" id="at-h" placeholder="2" min="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="at-m">Minutes</label>
+                <input type="number" class="form-control" id="at-m" placeholder="30" min="0" max="59">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcAddTime()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetAddTime()">Reset</button>
+            </div>
+            <div class="result-section" id="result2">
+              <div class="result-grid" style="grid-template-columns:1fr">
+                <div class="result-item highlight">
+                  <div class="r-label">Result Time</div>
+                  <div class="r-value" id="r-addtime">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section mt-2">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="date-difference-calculator.html">Date Difference Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Tools</div>
+          <ul class="sidebar-list">
+            <li><a href="time-duration-calculator.html">Time Duration</a></li>
+            <li><a href="date-difference-calculator.html">Date Difference</a></li>
+            <li><a href="anniversary-calculator.html">Anniversary</a></li>
+            <li><a href="scientific-calculator.html">Scientific Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function calcTimeDiff() {
+  const s = document.getElementById('td-start').value;
+  const e = document.getElementById('td-end').value;
+  if (!s || !e) { alert('Please enter both start and end times.'); return; }
+  const [sh,sm] = s.split(':').map(Number);
+  const [eh,em] = e.split(':').map(Number);
+  let totalMin = (eh*60+em) - (sh*60+sm);
+  if (totalMin < 0) totalMin += 24*60; // crosses midnight
+  const h = Math.floor(totalMin/60);
+  const m = totalMin % 60;
+  setText('r-duration', h + ' hours ' + pad(m) + ' minutes');
+  setText('r-hours',    (totalMin/60).toFixed(2) + ' hours');
+  setText('r-minutes',  totalMin + ' minutes');
+  showResult('result1');
+}
+function resetTimeDiff() {
+  document.getElementById('td-start').value='09:00';
+  document.getElementById('td-end').value='17:30';
+  hideResult('result1');
+}
+
+function calcAddTime() {
+  const s   = document.getElementById('at-start').value;
+  const op  = document.getElementById('at-op').value;
+  const ah  = parseInt(document.getElementById('at-h').value) || 0;
+  const am  = parseInt(document.getElementById('at-m').value) || 0;
+  if (!s) { alert('Enter start time.'); return; }
+  const [sh,sm] = s.split(':').map(Number);
+  let totalMin = sh*60 + sm;
+  totalMin += op==='add' ? (ah*60+am) : -(ah*60+am);
+  totalMin = ((totalMin % (24*60)) + 24*60) % (24*60);
+  const rh = Math.floor(totalMin/60);
+  const rm = totalMin%60;
+  const ampm = rh<12 ? 'AM' : 'PM';
+  const h12  = rh%12 || 12;
+  setText('r-addtime', pad(rh)+':'+pad(rm)+' ('+h12+':'+pad(rm)+' '+ampm+')');
+  showResult('result2');
+}
+function resetAddTime() {
+  document.getElementById('at-start').value='10:00';
+  document.getElementById('at-h').value='';
+  document.getElementById('at-m').value='';
+  hideResult('result2');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — CalcHub</title>
+  <meta name="description" content="Get in touch with CalcHub. Send us your feedback, bug reports, or calculator requests.">
+  <link rel="canonical" href="https://calchub.com/contact.html">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container">
+    <ol><li><a href="index.html">Home</a></li><li>Contact</li></ol>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you — feedback, bugs, or new calculator ideas</p>
+  </div>
+</div>
+
+<main class="main-content" id="main">
+  <div class="container" style="max-width:700px">
+
+    <div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div>
+
+    <div class="content-section mb-3">
+      <h2>Send Us a Message</h2>
+      <p>Fill in the form below and we'll get back to you as soon as possible.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="c-name">Your Name</label>
+          <input type="text" class="form-control" id="c-name" placeholder="John Doe" autocomplete="name">
+          <span class="error-msg" id="c-name-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-email">Email Address</label>
+          <input type="email" class="form-control" id="c-email" placeholder="john@example.com" autocomplete="email">
+          <span class="error-msg" id="c-email-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-subject">Subject</label>
+          <select class="form-control" id="c-subject">
+            <option value="">-- Select a subject --</option>
+            <option>General Feedback</option>
+            <option>Bug Report</option>
+            <option>New Calculator Request</option>
+            <option>Blog / Content</option>
+            <option>Advertising Inquiry</option>
+            <option>Other</option>
+          </select>
+          <span class="error-msg" id="c-subject-err"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-message">Message</label>
+          <textarea class="form-control" id="c-message" rows="5" placeholder="Describe your message here…" style="resize:vertical"></textarea>
+          <span class="error-msg" id="c-message-err"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+      <div class="result-section" id="contact-success" style="background:#e8f5e9;border-color:#a5d6a7">
+        <p style="color:#2e7d32;margin:0">✅ <strong>Thank you!</strong> Your message has been sent. We'll respond within 1–2 business days.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>Other Ways to Reach Us</h2>
+      <p><strong>Email:</strong> contact@calchub.com</p>
+      <p><strong>Response time:</strong> Usually within 1–2 business days.</p>
+      <p>For quick answers, check our <a href="about.html">About page</a> or browse our <a href="blog/index.html">blog articles</a>.</p>
+    </div>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let ok = true;
+  const name = document.getElementById('c-name');
+  const email = document.getElementById('c-email');
+  const subject = document.getElementById('c-subject');
+  const msg = document.getElementById('c-message');
+
+  [name, email, subject, msg].forEach(function(el) {
+    const err = document.getElementById(el.id + '-err');
+    el.classList.remove('is-error');
+    if (err) err.classList.remove('show');
+  });
+
+  if (!name.value.trim()) { name.classList.add('is-error'); document.getElementById('c-name-err').textContent='Name is required.'; document.getElementById('c-name-err').classList.add('show'); ok=false; }
+  if (!email.value.trim() || !/\S+@\S+\.\S+/.test(email.value)) { email.classList.add('is-error'); document.getElementById('c-email-err').textContent='Valid email is required.'; document.getElementById('c-email-err').classList.add('show'); ok=false; }
+  if (!subject.value) { subject.classList.add('is-error'); document.getElementById('c-subject-err').textContent='Please select a subject.'; document.getElementById('c-subject-err').classList.add('show'); ok=false; }
+  if (!msg.value.trim()) { msg.classList.add('is-error'); document.getElementById('c-message-err').textContent='Message is required.'; document.getElementById('c-message-err').classList.add('show'); ok=false; }
+
+  if (ok) {
+    this.style.display = 'none';
+    showResult('contact-success');
+  }
+});
+</script>
+</body>
+</html>

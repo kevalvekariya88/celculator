@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!--
+  ====================================================
+  CalcHub Blog Template
+  HOW TO USE:
+  1. Copy this file and rename it (e.g., my-article.html)
+  2. Update all [PLACEHOLDER] values below
+  3. Write your article content
+  4. Add your article link to blog/index.html
+  5. Add to sitemap.xml
+  ====================================================
+-->
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO: Update these for every article -->
+  <title>[ARTICLE TITLE] — CalcHub Blog</title>
+  <meta name="description" content="[WRITE A 140-160 CHARACTER META DESCRIPTION THAT SUMMARIZES THE ARTICLE AND INCLUDES THE MAIN KEYWORD]">
+  <meta name="author" content="CalcHub Team">
+
+  <!-- Open Graph (for social sharing) -->
+  <meta property="og:title" content="[ARTICLE TITLE] — CalcHub">
+  <meta property="og:description" content="[SAME AS META DESCRIPTION]">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://calchub.com/blog/[your-article-filename].html">
+  <meta property="og:image" content="https://calchub.com/images/blog/[your-image].jpg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://calchub.com/blog/[your-article-filename].html">
+
+  <!-- Article Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "[ARTICLE TITLE]",
+    "description": "[META DESCRIPTION]",
+    "author": {
+      "@type": "Organization",
+      "name": "CalcHub"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CalcHub",
+      "url": "https://calchub.com"
+    },
+    "datePublished": "[YYYY-MM-DD]",
+    "dateModified": "[YYYY-MM-DD]",
+    "url": "https://calchub.com/blog/[your-article-filename].html"
+  }
+  </script>
+
+  <!-- FAQ Schema (if you have an FAQ section) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "[FAQ QUESTION 1]",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "[FAQ ANSWER 1]"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[FAQ QUESTION 2]",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "[FAQ ANSWER 2]"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- Breadcrumb -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html">Blog</a></li>
+      <li>[ARTICLE SHORT TITLE]</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Top Ad -->
+<div class="container">
+  <div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div>
+</div>
+
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="blog-page-grid">
+
+      <!-- =================== MAIN ARTICLE =================== -->
+      <article>
+
+        <!-- Featured image placeholder -->
+        <div class="featured-img" role="img" aria-label="[IMAGE ALT TEXT]">
+          [EMOJI OR ICON — e.g., 🏦]
+        </div>
+
+        <!-- Article header -->
+        <header class="article-header">
+          <!-- Category badge -->
+          <span class="badge badge-primary">[CATEGORY — e.g., Finance]</span>
+
+          <!-- H1 — Main keyword should be in the heading -->
+          <h1 style="margin-top:12px">[ARTICLE MAIN TITLE WITH KEYWORD]</h1>
+
+          <!-- Article meta -->
+          <div class="article-meta">
+            <span>📅 [Month DD, YYYY]</span>
+            <span>✍️ CalcHub Team</span>
+            <span>⏱️ [X] min read</span>
+          </div>
+        </header>
+
+        <!-- ===== TABLE OF CONTENTS ===== -->
+        <nav class="toc" aria-label="Table of contents">
+          <h3>Table of Contents</h3>
+          <ol>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#section1">[Section 1 Title]</a></li>
+            <li><a href="#section2">[Section 2 Title]</a></li>
+            <li><a href="#section3">[Section 3 Title]</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+          </ol>
+        </nav>
+
+        <!-- Mid Ad -->
+        <div class="ad-placeholder ad-inline" aria-hidden="true">Advertisement</div>
+
+        <!-- ===== ARTICLE BODY ===== -->
+        <div class="content-section article-body">
+
+          <!-- Introduction -->
+          <section id="intro">
+            <p>
+              [WRITE A COMPELLING 2–3 SENTENCE INTRODUCTION THAT HOOKS THE READER AND INCLUDES THE MAIN KEYWORD. Tell them what the article is about and why it matters to them.]
+            </p>
+            <p>
+              [Second paragraph expanding on the introduction. What will the reader learn by the end of this article?]
+            </p>
+          </section>
+
+          <!-- Section 1 -->
+          <section id="section1">
+            <h2>[SECTION 1 HEADING — Include secondary keyword if natural]</h2>
+            <p>
+              [Section 1 content. Write in short paragraphs, 2–4 sentences each. Use simple, clear language.]
+            </p>
+            <p>
+              [Continue section 1 content.]
+            </p>
+            <ul>
+              <li>[Key point 1]</li>
+              <li>[Key point 2]</li>
+              <li>[Key point 3]</li>
+            </ul>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="section2">
+            <h2>[SECTION 2 HEADING]</h2>
+            <p>[Section 2 content...]</p>
+            <p>[Continue...]</p>
+
+            <h3>[Sub-section if needed]</h3>
+            <p>[Sub-section content...]</p>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="section3">
+            <h2>[SECTION 3 HEADING]</h2>
+            <p>[Section 3 content...]</p>
+          </section>
+
+          <div class="ad-placeholder ad-inline" aria-hidden="true">Advertisement</div>
+
+          <!-- FAQ Section -->
+          <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <ul class="faq-list">
+              <li class="faq-item">
+                <div class="faq-question">[FAQ Question 1]</div>
+                <div class="faq-answer">[FAQ Answer 1. Write a complete, helpful answer in 2–4 sentences.]</div>
+              </li>
+              <li class="faq-item">
+                <div class="faq-question">[FAQ Question 2]</div>
+                <div class="faq-answer">[FAQ Answer 2.]</div>
+              </li>
+              <li class="faq-item">
+                <div class="faq-question">[FAQ Question 3]</div>
+                <div class="faq-answer">[FAQ Answer 3.]</div>
+              </li>
+              <li class="faq-item">
+                <div class="faq-question">[FAQ Question 4]</div>
+                <div class="faq-answer">[FAQ Answer 4.]</div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Conclusion -->
+          <section id="conclusion">
+            <h2>Conclusion</h2>
+            <p>
+              [Write a 2–3 sentence conclusion summarising the key takeaways. Reinforce the main point.]
+            </p>
+            <p>
+              [Call-to-action: direct readers to a relevant calculator or other articles.]
+            </p>
+          </section>
+
+        </div>
+        <!-- END article body -->
+
+        <!-- ===== RELATED CALCULATORS ===== -->
+        <div class="content-section mt-3">
+          <h2>🧮 Try These Calculators</h2>
+          <ul class="related-links">
+            <li><a href="../finance/[relevant-calculator].html">[Calculator Name 1]</a></li>
+            <li><a href="../finance/[relevant-calculator2].html">[Calculator Name 2]</a></li>
+            <li><a href="../math/[relevant-calculator3].html">[Calculator Name 3]</a></li>
+            <li><a href="../health/[relevant-calculator4].html">[Calculator Name 4]</a></li>
+          </ul>
+        </div>
+
+        <!-- ===== RELATED BLOG POSTS ===== -->
+        <div class="content-section mt-3">
+          <h2>📖 Related Articles</h2>
+          <div class="blog-grid" style="grid-template-columns:1fr 1fr">
+            <a href="[related-article-1].html" class="blog-card">
+              <div class="blog-card-img" style="height:100px;font-size:2rem">[EMOJI]</div>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">[Category] · [Date]</div>
+                <div class="blog-card-title">[Related Article 1 Title]</div>
+              </div>
+            </a>
+            <a href="[related-article-2].html" class="blog-card">
+              <div class="blog-card-img" style="height:100px;font-size:2rem">[EMOJI]</div>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">[Category] · [Date]</div>
+                <div class="blog-card-title">[Related Article 2 Title]</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Ad -->
+        <div class="ad-placeholder ad-rect mt-3" aria-hidden="true">Advertisement</div>
+
+      </article>
+      <!-- END MAIN ARTICLE -->
+
+
+      <!-- =================== SIDEBAR =================== -->
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Popular Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="../finance/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../finance/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../finance/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../tools/scientific-calculator.html">Scientific Calculator</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Recent Posts</div>
+          <ul class="sidebar-list">
+            <li><a href="what-is-emi.html">What is EMI?</a></li>
+            <li><a href="sip-vs-lumpsum.html">SIP vs Lump Sum</a></li>
+            <li><a href="how-to-calculate-bmi.html">How to Calculate BMI</a></li>
+          </ul>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+      </aside>
+
+    </div>
+    <!-- END blog-page-grid -->
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+</body>
+</html>

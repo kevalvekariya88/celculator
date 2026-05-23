@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator — Calculate Percent Online | CalcHub</title>
+  <meta name="description" content="Free percentage calculator. Find what percent one number is of another, calculate percentage increase/decrease, and more.">
+  <link rel="canonical" href="https://calchub.com/math/percentage-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Math</a></li><li>Percentage Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Percentage Calculator</h1>
+        <p class="text-muted mb-3">Solve any percentage problem instantly with multiple calculation types.</p>
+
+        <!-- Type 1 -->
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Type 1: What is X% of Y?</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="p1-pct">Percentage (X)</label>
+                <div class="input-group">
+                  <input type="number" id="p1-pct" placeholder="25" min="0">
+                  <span class="input-unit">%</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p1-num">Of Number (Y)</label>
+                <input type="number" class="form-control" id="p1-num" placeholder="200">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcP1()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetP1()">Reset</button>
+            </div>
+            <div class="result-section" id="result1">
+              <div class="result-grid" style="grid-template-columns:1fr">
+                <div class="result-item highlight">
+                  <div class="r-label">Result</div>
+                  <div class="r-value" id="r1">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Type 2 -->
+        <div class="calc-box mt-2">
+          <div class="calc-box-header"><h2>Type 2: X is what % of Y?</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="p2-x">Value (X)</label>
+                <input type="number" class="form-control" id="p2-x" placeholder="50">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p2-y">Of Total (Y)</label>
+                <input type="number" class="form-control" id="p2-y" placeholder="200">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcP2()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetP2()">Reset</button>
+            </div>
+            <div class="result-section" id="result2">
+              <div class="result-grid" style="grid-template-columns:1fr">
+                <div class="result-item highlight">
+                  <div class="r-label">Result</div>
+                  <div class="r-value" id="r2">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Type 3 -->
+        <div class="calc-box mt-2">
+          <div class="calc-box-header"><h2>Type 3: Percentage Change (Increase / Decrease)</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="p3-from">From Value</label>
+                <input type="number" class="form-control" id="p3-from" placeholder="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p3-to">To Value</label>
+                <input type="number" class="form-control" id="p3-to" placeholder="125">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcP3()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetP3()">Reset</button>
+            </div>
+            <div class="result-section" id="result3">
+              <div class="result-grid" style="grid-template-columns:1fr 1fr">
+                <div class="result-item highlight">
+                  <div class="r-label">% Change</div>
+                  <div class="r-value" id="r3-pct">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Type</div>
+                  <div class="r-value" id="r3-type">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>Percentage Formulas</h2>
+          <div class="formula-box">
+            What is X% of Y?   → Result = (X / 100) × Y<br>
+            X is what % of Y?  → Result = (X / Y) × 100<br>
+            % change from A→B  → Change = (B − A) / A × 100
+          </div>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>FAQs</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">How do I calculate 20% of 500?</div>
+              <div class="faq-answer">20% of 500 = (20/100) × 500 = 100. Use Type 1 above and enter X=20, Y=500.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">What is a percentage increase from 80 to 100?</div>
+              <div class="faq-answer">% increase = (100 - 80) / 80 × 100 = 25%. Use Type 3 above with From=80, To=100.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="discount-calculator.html">Discount Calculator</a></li>
+            <li><a href="profit-loss-calculator.html">Profit &amp; Loss Calculator</a></li>
+            <li><a href="../finance/gst-calculator.html">GST Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Math Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="percentage-calculator.html">Percentage</a></li>
+            <li><a href="average-calculator.html">Average</a></li>
+            <li><a href="profit-loss-calculator.html">Profit &amp; Loss</a></li>
+            <li><a href="discount-calculator.html">Discount</a></li>
+            <li><a href="ratio-calculator.html">Ratio</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcP1() {
+  const pct = sf(document.getElementById('p1-pct').value);
+  const num = sf(document.getElementById('p1-num').value);
+  const result = (pct / 100) * num;
+  setText('r1', pct + '% of ' + num + ' = ' + fmtNum(result));
+  showResult('result1');
+}
+function resetP1() { document.getElementById('p1-pct').value=''; document.getElementById('p1-num').value=''; hideResult('result1'); }
+
+function calcP2() {
+  const x = sf(document.getElementById('p2-x').value);
+  const y = sf(document.getElementById('p2-y').value);
+  if (y === 0) { alert('Y cannot be 0'); return; }
+  const result = (x / y) * 100;
+  setText('r2', x + ' is ' + result.toFixed(2) + '% of ' + y);
+  showResult('result2');
+}
+function resetP2() { document.getElementById('p2-x').value=''; document.getElementById('p2-y').value=''; hideResult('result2'); }
+
+function calcP3() {
+  const from = sf(document.getElementById('p3-from').value);
+  const to   = sf(document.getElementById('p3-to').value);
+  if (from === 0) { alert('From value cannot be 0'); return; }
+  const change = ((to - from) / Math.abs(from)) * 100;
+  setText('r3-pct',  Math.abs(change).toFixed(2) + '%');
+  setText('r3-type', change >= 0 ? 'Increase' : 'Decrease');
+  showResult('result3');
+}
+function resetP3() { document.getElementById('p3-from').value=''; document.getElementById('p3-to').value=''; hideResult('result3'); }
+</script>
+</body>
+</html>

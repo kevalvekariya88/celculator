@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Interest Calculator — Calculate SI Online | CalcHub</title>
+  <meta name="description" content="Free simple interest calculator. Enter principal, rate, and time to instantly calculate simple interest and total amount.">
+  <link rel="canonical" href="https://calchub.com/finance/simple-interest-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>Simple Interest Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Simple Interest Calculator</h1>
+        <p class="text-muted mb-3">Calculate simple interest and total amount for any principal, rate, and time period.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate Simple Interest</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="si-p">Principal Amount <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="si-p" placeholder="50000" min="1">
+                <span class="input-unit">₹</span>
+              </div>
+              <span class="error-msg" id="si-p-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="si-r">Rate of Interest <span class="hint">(% p.a.)</span></label>
+                <div class="input-group">
+                  <input type="number" id="si-r" placeholder="8" min="0.01" max="100" step="0.1">
+                  <span class="input-unit">%</span>
+                </div>
+                <span class="error-msg" id="si-r-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="si-t">Time Period <span class="hint">(years)</span></label>
+                <div class="input-group">
+                  <input type="number" id="si-t" placeholder="3" min="0.1" max="100" step="0.5">
+                  <span class="input-unit">Yrs</span>
+                </div>
+                <span class="error-msg" id="si-t-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcSI()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetSI()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Simple Interest Results</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Simple Interest</div>
+                  <div class="r-value" id="r-si">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Principal Amount</div>
+                  <div class="r-value" id="r-p">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Amount</div>
+                  <div class="r-value" id="r-total">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content-section mb-3">
+          <h2>Simple Interest Formula</h2>
+          <div class="formula-box">
+            SI = (P × R × T) / 100<br>
+            A  = P + SI<br><br>
+            Where: P = Principal, R = Rate (% p.a.), T = Time (years)
+          </div>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Finance Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="simple-interest-calculator.html">Simple Interest</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcSI() {
+  if (!validateForm([
+    {id:'si-p', min:1, label:'Principal'},
+    {id:'si-r', min:0.01, max:100, label:'Rate'},
+    {id:'si-t', min:0.1, label:'Time period'}
+  ])) return;
+  const P = sf(document.getElementById('si-p').value);
+  const R = sf(document.getElementById('si-r').value);
+  const T = sf(document.getElementById('si-t').value);
+  const SI = (P * R * T) / 100;
+  const A  = P + SI;
+  setText('r-si',    '₹ ' + fmtNum(SI));
+  setText('r-p',     '₹ ' + fmtNum(P));
+  setText('r-total', '₹ ' + fmtNum(A));
+  showResult();
+}
+function resetSI() {
+  ['si-p','si-r','si-t'].forEach(function(id){
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('is-error');}
+    const e=document.getElementById(id+'-err');if(e)e.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>

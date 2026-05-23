@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Loan EMI Calculator — Vehicle Loan Monthly Payment | CalcHub</title>
+  <meta name="description" content="Calculate your car loan EMI online. Find your monthly instalment, total interest, and total repayment for vehicle loans.">
+  <link rel="canonical" href="https://calchub.com/finance/car-loan-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>Car Loan EMI Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Car Loan EMI Calculator</h1>
+        <p class="text-muted mb-3">Calculate your monthly car loan EMI, total interest payable, and total cost of the vehicle.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Car Loan EMI Calculator</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="cl-amount">Loan Amount <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="cl-amount" placeholder="700000" min="10000" max="10000000">
+                <span class="input-unit">₹</span>
+              </div>
+              <span class="error-msg" id="cl-amount-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="cl-rate">Interest Rate <span class="hint">(% p.a.)</span></label>
+                <div class="input-group">
+                  <input type="number" id="cl-rate" placeholder="9.5" min="1" max="30" step="0.1">
+                  <span class="input-unit">% p.a.</span>
+                </div>
+                <span class="error-msg" id="cl-rate-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cl-tenure">Tenure <span class="hint">(years)</span></label>
+                <div class="input-group">
+                  <input type="number" id="cl-tenure" placeholder="5" min="1" max="7">
+                  <span class="input-unit">Yrs</span>
+                </div>
+                <span class="error-msg" id="cl-tenure-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcCL()">Calculate EMI</button>
+              <button class="btn btn-secondary" onclick="resetCL()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Car Loan Breakdown</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Monthly EMI</div>
+                  <div class="r-value" id="r-emi">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Interest</div>
+                  <div class="r-value" id="r-interest">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Payable</div>
+                  <div class="r-value" id="r-total">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content-section mb-3">
+          <h2>Car Loan in India</h2>
+          <p>Car loans in India typically range from <strong>7%–14% per annum</strong> with tenures of 1–7 years. Banks typically finance 80–90% of the on-road price of the vehicle.</p>
+          <p><strong>Typical Car Loan Rates (2024):</strong></p>
+          <table class="info-table">
+            <thead><tr><th>Lender Type</th><th>Approx. Rate</th><th>Max Tenure</th></tr></thead>
+            <tbody>
+              <tr><td>Public Sector Banks (SBI, BOB)</td><td>8.65% – 10%</td><td>7 years</td></tr>
+              <tr><td>Private Banks (HDFC, ICICI)</td><td>9% – 12%</td><td>7 years</td></tr>
+              <tr><td>NBFCs</td><td>10% – 16%</td><td>5 years</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="home-loan-calculator.html">Home Loan EMI</a></li>
+            <li><a href="personal-loan-calculator.html">Personal Loan EMI</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Loan Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="home-loan-calculator.html">Home Loan EMI</a></li>
+            <li><a href="car-loan-calculator.html">Car Loan EMI</a></li>
+            <li><a href="personal-loan-calculator.html">Personal Loan EMI</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcCL() {
+  if (!validateForm([
+    {id:'cl-amount', min:10000, label:'Loan amount'},
+    {id:'cl-rate',   min:1, max:30, label:'Interest rate'},
+    {id:'cl-tenure', min:1, max:7,  label:'Tenure'}
+  ])) return;
+  const P = sf(document.getElementById('cl-amount').value);
+  const r = sf(document.getElementById('cl-rate').value) / 12 / 100;
+  const n = sf(document.getElementById('cl-tenure').value) * 12;
+  const emi = (P * r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1);
+  const total = emi * n;
+  setText('r-emi',      '₹ ' + fmtNum(emi));
+  setText('r-interest', '₹ ' + fmtNum(total - P));
+  setText('r-total',    '₹ ' + fmtNum(total));
+  showResult();
+}
+function resetCL() {
+  ['cl-amount','cl-rate','cl-tenure'].forEach(function(id){
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('is-error');}
+    const e=document.getElementById(id+'-err');if(e)e.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>

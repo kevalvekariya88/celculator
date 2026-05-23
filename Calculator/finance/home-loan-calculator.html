@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Loan EMI Calculator — Housing Loan Monthly Payment | CalcHub</title>
+  <meta name="description" content="Calculate your home loan EMI online. Find out monthly payment, total interest, and total amount payable for your housing loan.">
+  <link rel="canonical" href="https://calchub.com/finance/home-loan-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>Home Loan EMI Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Home Loan EMI Calculator</h1>
+        <p class="text-muted mb-3">Calculate your monthly home loan instalment (EMI), total interest, and repayment amount.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Home Loan EMI Calculator</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="hl-amount">Home Loan Amount <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="hl-amount" placeholder="5000000" min="50000" max="100000000">
+                <span class="input-unit">₹</span>
+              </div>
+              <span class="error-msg" id="hl-amount-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="hl-rate">Interest Rate <span class="hint">(% p.a.)</span></label>
+                <div class="input-group">
+                  <input type="number" id="hl-rate" placeholder="8.5" min="1" max="20" step="0.05">
+                  <span class="input-unit">% p.a.</span>
+                </div>
+                <span class="error-msg" id="hl-rate-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="hl-tenure">Loan Tenure <span class="hint">(years)</span></label>
+                <div class="input-group">
+                  <input type="number" id="hl-tenure" placeholder="20" min="1" max="30">
+                  <span class="input-unit">Yrs</span>
+                </div>
+                <span class="error-msg" id="hl-tenure-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcHL()">Calculate EMI</button>
+              <button class="btn btn-secondary" onclick="resetHL()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Home Loan EMI Breakdown</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Monthly EMI</div>
+                  <div class="r-value" id="r-emi">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Principal Amount</div>
+                  <div class="r-value" id="r-principal">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Interest</div>
+                  <div class="r-value" id="r-interest">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Payable</div>
+                  <div class="r-value" id="r-total">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Interest %</div>
+                  <div class="r-value" id="r-pct">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+        <div class="content-section mb-3">
+          <h2>Home Loan in India</h2>
+          <p>Home loans in India typically have tenures of 10–30 years and interest rates ranging from 8% to 12% per annum, depending on the lender, credit score, and type of scheme (fixed vs floating).</p>
+          <p>Key considerations for a home loan:</p>
+          <ul>
+            <li><strong>Down Payment:</strong> Most lenders require 10–20% of property value as down payment.</li>
+            <li><strong>Processing Fee:</strong> Usually 0.25–1% of the loan amount.</li>
+            <li><strong>Tax Benefits:</strong> Principal repayment deductible under Section 80C (up to ₹1.5L); interest deductible under Section 24(b) (up to ₹2L for self-occupied property).</li>
+            <li><strong>Prepayment:</strong> Most floating rate home loans have no prepayment penalty.</li>
+          </ul>
+        </div>
+        <div class="content-section mb-3">
+          <h2>FAQs</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">What credit score is needed for a home loan?</div>
+              <div class="faq-answer">Most banks require a CIBIL score of 750 or above for the best home loan rates. Scores between 650–750 may still get approval but at higher rates. Below 650, approval becomes difficult.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Should I choose a fixed or floating rate home loan?</div>
+              <div class="faq-answer">Fixed rates are predictable but usually higher. Floating rates are linked to the repo rate/MCLR and change with market conditions — they tend to be better over long tenures when rates are expected to fall. Most borrowers choose floating rates for long-term home loans.</div>
+            </li>
+          </ul>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="car-loan-calculator.html">Car Loan EMI</a></li>
+            <li><a href="personal-loan-calculator.html">Personal Loan EMI</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Loan Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="home-loan-calculator.html">Home Loan EMI</a></li>
+            <li><a href="car-loan-calculator.html">Car Loan EMI</a></li>
+            <li><a href="personal-loan-calculator.html">Personal Loan EMI</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcHL() {
+  if (!validateForm([
+    {id:'hl-amount', min:50000,  label:'Loan amount'},
+    {id:'hl-rate',   min:1, max:20, label:'Interest rate'},
+    {id:'hl-tenure', min:1, max:30, label:'Tenure'}
+  ])) return;
+  const P = sf(document.getElementById('hl-amount').value);
+  const r = sf(document.getElementById('hl-rate').value) / 12 / 100;
+  const n = sf(document.getElementById('hl-tenure').value) * 12;
+  const emi = (P * r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1);
+  const total = emi * n;
+  const interest = total - P;
+  setText('r-emi',      '₹ ' + fmtNum(emi));
+  setText('r-principal','₹ ' + fmtNum(P));
+  setText('r-interest', '₹ ' + fmtNum(interest));
+  setText('r-total',    '₹ ' + fmtNum(total));
+  setText('r-pct',      ((interest/P)*100).toFixed(1)+'%');
+  showResult();
+}
+function resetHL() {
+  ['hl-amount','hl-rate','hl-tenure'].forEach(function(id){
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('is-error');}
+    const e=document.getElementById(id+'-err');if(e)e.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>

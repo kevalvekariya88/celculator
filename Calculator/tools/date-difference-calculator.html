@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Difference Calculator — Days Between Two Dates | CalcHub</title>
+  <meta name="description" content="Free date difference calculator. Calculate the exact number of days, weeks, months, and years between any two dates.">
+  <link rel="canonical" href="https://calchub.com/tools/date-difference-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Tools</a></li><li>Date Difference Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Date Difference Calculator</h1>
+        <p class="text-muted mb-3">Calculate the exact number of days, weeks, months, and years between any two dates.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate Date Difference</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="dd-start">Start Date</label>
+                <input type="date" class="form-control" id="dd-start">
+                <span class="error-msg" id="dd-start-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dd-end">End Date</label>
+                <input type="date" class="form-control" id="dd-end">
+                <span class="error-msg" id="dd-end-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcDD()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetDD()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Date Difference</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Total Days</div>
+                  <div class="r-value" id="r-days">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Weeks</div>
+                  <div class="r-value" id="r-weeks">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Months (approx.)</div>
+                  <div class="r-value" id="r-months">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Years (approx.)</div>
+                  <div class="r-value" id="r-years">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Start Day</div>
+                  <div class="r-value" id="r-start-day">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">End Day</div>
+                  <div class="r-value" id="r-end-day">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="anniversary-calculator.html">Anniversary Calculator</a></li>
+            <li><a href="time-duration-calculator.html">Time Duration Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Tools</div>
+          <ul class="sidebar-list">
+            <li><a href="date-difference-calculator.html">Date Difference</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="anniversary-calculator.html">Anniversary</a></li>
+            <li><a href="time-duration-calculator.html">Time Duration</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+const DAYS_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+// Set default dates
+document.addEventListener('DOMContentLoaded', function() {
+  const today = new Date();
+  const past = new Date(today); past.setMonth(past.getMonth()-1);
+  document.getElementById('dd-start').valueAsDate = past;
+  document.getElementById('dd-end').valueAsDate   = today;
+});
+
+function calcDD() {
+  const s = document.getElementById('dd-start').value;
+  const e = document.getElementById('dd-end').value;
+  const sErr = document.getElementById('dd-start-err');
+  const eErr = document.getElementById('dd-end-err');
+  sErr.classList.remove('show'); eErr.classList.remove('show');
+  if (!s) { sErr.textContent='Select start date.'; sErr.classList.add('show'); return; }
+  if (!e) { eErr.textContent='Select end date.'; eErr.classList.add('show'); return; }
+
+  const start = new Date(s);
+  const end   = new Date(e);
+  if (start > end) { eErr.textContent='End date must be after start date.'; eErr.classList.add('show'); return; }
+
+  const ms   = end - start;
+  const days = Math.round(ms / (1000*60*60*24));
+  const weeks = (days / 7).toFixed(1);
+  const months = (days / 30.44).toFixed(1);
+  const years  = (days / 365.25).toFixed(2);
+
+  setText('r-days',      fmtNum(days) + ' days');
+  setText('r-weeks',     fmtNum(weeks) + ' weeks');
+  setText('r-months',    months + ' months');
+  setText('r-years',     years + ' years');
+  setText('r-start-day', DAYS_NAMES[start.getDay()]);
+  setText('r-end-day',   DAYS_NAMES[end.getDay()]);
+  showResult();
+}
+function resetDD() {
+  const today = new Date(); const past=new Date(today); past.setMonth(past.getMonth()-1);
+  document.getElementById('dd-start').valueAsDate=past;
+  document.getElementById('dd-end').valueAsDate=today;
+  ['dd-start-err','dd-end-err'].forEach(function(id){document.getElementById(id).classList.remove('show');});
+  hideResult();
+}
+</script>
+</body>
+</html>

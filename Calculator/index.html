@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalcHub — Free Online Calculators for Finance, Math &amp; Health</title>
+  <meta name="description" content="CalcHub offers 25+ free online calculators for EMI, SIP, FD, BMI, GST, percentage, compound interest, age, and more. Fast, accurate, and mobile-friendly.">
+  <meta name="keywords" content="free online calculator, EMI calculator, SIP calculator, BMI calculator, GST calculator, compound interest calculator">
+  <meta property="og:title" content="CalcHub — Free Online Calculators">
+  <meta property="og:description" content="25+ free calculators for finance, math, and health. Fast and accurate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calchub.com/">
+  <link rel="canonical" href="https://calchub.com/">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CalcHub",
+    "url": "https://calchub.com/",
+    "description": "Free online calculators for finance, math, and health.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://calchub.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<!-- Hero -->
+<section class="hero" aria-label="Site search">
+  <div class="container">
+    <h1>Free Online Calculators</h1>
+    <p>Fast, accurate calculators for finance, math, health, and everyday tools. No sign-up required.</p>
+    <div class="hero-search" role="search">
+      <input type="search" id="hero-search" placeholder="Search calculators…" autocomplete="off" aria-label="Search calculators">
+      <button type="button" onclick="doSearch()" aria-label="Search">Search</button>
+      <div class="search-results" id="search-results" role="listbox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Top Ad -->
+<div class="container">
+  <div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div>
+</div>
+
+<main class="main-content" id="main">
+
+  <!-- Categories -->
+  <section class="section" aria-labelledby="cat-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="cat-heading">Calculator Categories</h2>
+        <p class="section-subtitle">Choose a category to find the right calculator</p>
+      </div>
+      <div class="category-grid">
+        <a href="finance/index.html" class="category-card">
+          <span class="cat-icon">💰</span>
+          <span class="cat-name">Finance</span>
+          <span class="cat-count">12 Calculators</span>
+        </a>
+        <a href="math/index.html" class="category-card">
+          <span class="cat-icon">📐</span>
+          <span class="cat-name">Math</span>
+          <span class="cat-count">6 Calculators</span>
+        </a>
+        <a href="health/index.html" class="category-card">
+          <span class="cat-icon">❤️</span>
+          <span class="cat-name">Health</span>
+          <span class="cat-count">3 Calculators</span>
+        </a>
+        <a href="tools/index.html" class="category-card">
+          <span class="cat-icon">🔧</span>
+          <span class="cat-name">Tools</span>
+          <span class="cat-count">4 Calculators</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finance Calculators -->
+  <section class="section" style="padding-top:0" aria-labelledby="finance-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="finance-heading">💰 Finance Calculators</h2>
+        <p class="section-subtitle">Plan your loans, investments, and taxes with precision</p>
+      </div>
+      <div class="calc-grid">
+        <a href="finance/emi-calculator.html" class="calc-card">
+          <span class="calc-icon">🏦</span>
+          <div class="calc-info"><h3>EMI Calculator</h3><p>Monthly loan instalment</p></div>
+        </a>
+        <a href="finance/sip-calculator.html" class="calc-card">
+          <span class="calc-icon">📈</span>
+          <div class="calc-info"><h3>SIP Calculator</h3><p>Mutual fund returns</p></div>
+        </a>
+        <a href="finance/fd-calculator.html" class="calc-card">
+          <span class="calc-icon">🏛️</span>
+          <div class="calc-info"><h3>FD Calculator</h3><p>Fixed deposit maturity</p></div>
+        </a>
+        <a href="finance/rd-calculator.html" class="calc-card">
+          <span class="calc-icon">💳</span>
+          <div class="calc-info"><h3>RD Calculator</h3><p>Recurring deposit returns</p></div>
+        </a>
+        <a href="finance/compound-interest-calculator.html" class="calc-card">
+          <span class="calc-icon">📊</span>
+          <div class="calc-info"><h3>Compound Interest</h3><p>Growth over time</p></div>
+        </a>
+        <a href="finance/simple-interest-calculator.html" class="calc-card">
+          <span class="calc-icon">🧮</span>
+          <div class="calc-info"><h3>Simple Interest</h3><p>Basic interest formula</p></div>
+        </a>
+        <a href="finance/gst-calculator.html" class="calc-card">
+          <span class="calc-icon">🧾</span>
+          <div class="calc-info"><h3>GST Calculator</h3><p>Add or remove GST</p></div>
+        </a>
+        <a href="finance/income-tax-calculator.html" class="calc-card">
+          <span class="calc-icon">📋</span>
+          <div class="calc-info"><h3>Income Tax</h3><p>FY 2024–25 tax estimate</p></div>
+        </a>
+        <a href="finance/home-loan-calculator.html" class="calc-card">
+          <span class="calc-icon">🏠</span>
+          <div class="calc-info"><h3>Home Loan EMI</h3><p>Housing loan EMI</p></div>
+        </a>
+        <a href="finance/car-loan-calculator.html" class="calc-card">
+          <span class="calc-icon">🚗</span>
+          <div class="calc-info"><h3>Car Loan EMI</h3><p>Vehicle loan EMI</p></div>
+        </a>
+        <a href="finance/personal-loan-calculator.html" class="calc-card">
+          <span class="calc-icon">👤</span>
+          <div class="calc-info"><h3>Personal Loan EMI</h3><p>Personal loan EMI</p></div>
+        </a>
+        <a href="finance/loan-calculator.html" class="calc-card">
+          <span class="calc-icon">💼</span>
+          <div class="calc-info"><h3>Loan Calculator</h3><p>Generic loan planner</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid Ad -->
+  <div class="container">
+    <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+  </div>
+
+  <!-- Math & Health -->
+  <section class="section" style="padding-top:0" aria-labelledby="math-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="math-heading">📐 Math Calculators</h2>
+      </div>
+      <div class="calc-grid">
+        <a href="math/percentage-calculator.html" class="calc-card">
+          <span class="calc-icon">%</span>
+          <div class="calc-info"><h3>Percentage Calculator</h3><p>Percent of a number</p></div>
+        </a>
+        <a href="math/average-calculator.html" class="calc-card">
+          <span class="calc-icon">➗</span>
+          <div class="calc-info"><h3>Average Calculator</h3><p>Mean of numbers</p></div>
+        </a>
+        <a href="math/profit-loss-calculator.html" class="calc-card">
+          <span class="calc-icon">📉</span>
+          <div class="calc-info"><h3>Profit &amp; Loss</h3><p>P&amp;L and margins</p></div>
+        </a>
+        <a href="math/discount-calculator.html" class="calc-card">
+          <span class="calc-icon">🏷️</span>
+          <div class="calc-info"><h3>Discount Calculator</h3><p>Price after discount</p></div>
+        </a>
+        <a href="math/ratio-calculator.html" class="calc-card">
+          <span class="calc-icon">⚖️</span>
+          <div class="calc-info"><h3>Ratio Calculator</h3><p>Simplify or solve ratios</p></div>
+        </a>
+        <a href="math/age-calculator.html" class="calc-card">
+          <span class="calc-icon">🎂</span>
+          <div class="calc-info"><h3>Age Calculator</h3><p>Exact age in years</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="health-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="health-heading">❤️ Health &amp; Tools</h2>
+      </div>
+      <div class="calc-grid">
+        <a href="health/bmi-calculator.html" class="calc-card">
+          <span class="calc-icon">⚖️</span>
+          <div class="calc-info"><h3>BMI Calculator</h3><p>Body mass index</p></div>
+        </a>
+        <a href="health/calories-calculator.html" class="calc-card">
+          <span class="calc-icon">🍎</span>
+          <div class="calc-info"><h3>Calories Calculator</h3><p>Daily calorie needs (TDEE)</p></div>
+        </a>
+        <a href="health/bmr-calculator.html" class="calc-card">
+          <span class="calc-icon">🔥</span>
+          <div class="calc-info"><h3>BMR Calculator</h3><p>Basal metabolic rate</p></div>
+        </a>
+        <a href="tools/scientific-calculator.html" class="calc-card">
+          <span class="calc-icon">🔬</span>
+          <div class="calc-info"><h3>Scientific Calculator</h3><p>Full scientific functions</p></div>
+        </a>
+        <a href="tools/date-difference-calculator.html" class="calc-card">
+          <span class="calc-icon">📅</span>
+          <div class="calc-info"><h3>Date Difference</h3><p>Days between dates</p></div>
+        </a>
+        <a href="tools/anniversary-calculator.html" class="calc-card">
+          <span class="calc-icon">💍</span>
+          <div class="calc-info"><h3>Anniversary Calculator</h3><p>Next anniversary date</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About blurb -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="card">
+        <h2>Why Use CalcHub?</h2>
+        <p>CalcHub provides free, fast, and accurate calculators for everyday calculations. Whether you need to calculate your home loan EMI, check your BMI, plan a SIP investment, or compute GST on an invoice — we have you covered.</p>
+        <p>All calculations happen instantly in your browser. No data is sent to any server. No sign-up, no ads that intrude, and no tracking. Just clean, reliable tools.</p>
+        <a href="about.html" class="btn btn-primary">Learn More About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="section" style="padding-top:0" aria-labelledby="blog-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="blog-heading">📝 Latest Articles</h2>
+        <p class="section-subtitle">Tips, guides, and financial advice</p>
+      </div>
+      <div class="blog-grid">
+        <a href="blog/what-is-emi.html" class="blog-card">
+          <div class="blog-card-img">🏦</div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">Finance · May 2025</div>
+            <div class="blog-card-title">What is EMI? How is it Calculated?</div>
+            <div class="blog-card-excerpt">Learn how EMI is calculated, what factors affect it, and how to reduce your monthly payments.</div>
+          </div>
+        </a>
+        <a href="blog/sip-vs-lumpsum.html" class="blog-card">
+          <div class="blog-card-img">📈</div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">Investment · May 2025</div>
+            <div class="blog-card-title">SIP vs Lump Sum: Which is Better?</div>
+            <div class="blog-card-excerpt">A detailed comparison to help you decide the best way to invest in mutual funds.</div>
+          </div>
+        </a>
+        <a href="blog/how-to-calculate-bmi.html" class="blog-card">
+          <div class="blog-card-img">❤️</div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">Health · May 2025</div>
+            <div class="blog-card-title">How to Calculate BMI &amp; What It Means</div>
+            <div class="blog-card-excerpt">Understand your Body Mass Index, its limitations, and how to maintain a healthy weight.</div>
+          </div>
+        </a>
+      </div>
+      <div class="text-center mt-3">
+        <a href="blog/index.html" class="btn btn-secondary">View All Articles</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+/* ---- Homepage search ---- */
+const CALCS = [
+  {name:'EMI Calculator',url:'finance/emi-calculator.html',cat:'Finance'},
+  {name:'SIP Calculator',url:'finance/sip-calculator.html',cat:'Finance'},
+  {name:'FD Calculator',url:'finance/fd-calculator.html',cat:'Finance'},
+  {name:'RD Calculator',url:'finance/rd-calculator.html',cat:'Finance'},
+  {name:'Compound Interest Calculator',url:'finance/compound-interest-calculator.html',cat:'Finance'},
+  {name:'Simple Interest Calculator',url:'finance/simple-interest-calculator.html',cat:'Finance'},
+  {name:'GST Calculator',url:'finance/gst-calculator.html',cat:'Finance'},
+  {name:'Income Tax Calculator',url:'finance/income-tax-calculator.html',cat:'Finance'},
+  {name:'Home Loan EMI Calculator',url:'finance/home-loan-calculator.html',cat:'Finance'},
+  {name:'Car Loan EMI Calculator',url:'finance/car-loan-calculator.html',cat:'Finance'},
+  {name:'Personal Loan EMI Calculator',url:'finance/personal-loan-calculator.html',cat:'Finance'},
+  {name:'Loan Calculator',url:'finance/loan-calculator.html',cat:'Finance'},
+  {name:'Percentage Calculator',url:'math/percentage-calculator.html',cat:'Math'},
+  {name:'Average Calculator',url:'math/average-calculator.html',cat:'Math'},
+  {name:'Profit & Loss Calculator',url:'math/profit-loss-calculator.html',cat:'Math'},
+  {name:'Discount Calculator',url:'math/discount-calculator.html',cat:'Math'},
+  {name:'Ratio Calculator',url:'math/ratio-calculator.html',cat:'Math'},
+  {name:'Age Calculator',url:'math/age-calculator.html',cat:'Math'},
+  {name:'BMI Calculator',url:'health/bmi-calculator.html',cat:'Health'},
+  {name:'Calories Calculator',url:'health/calories-calculator.html',cat:'Health'},
+  {name:'BMR Calculator',url:'health/bmr-calculator.html',cat:'Health'},
+  {name:'Scientific Calculator',url:'tools/scientific-calculator.html',cat:'Tools'},
+  {name:'Date Difference Calculator',url:'tools/date-difference-calculator.html',cat:'Tools'},
+  {name:'Time Duration Calculator',url:'tools/time-duration-calculator.html',cat:'Tools'},
+  {name:'Anniversary Calculator',url:'tools/anniversary-calculator.html',cat:'Tools'}
+];
+
+const inp = document.getElementById('hero-search');
+const box = document.getElementById('search-results');
+
+inp.addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  if (!q) { box.classList.remove('show'); box.innerHTML=''; return; }
+  const hits = CALCS.filter(c => c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
+  if (!hits.length) {
+    box.innerHTML = '<div class="search-no-result">No calculators found</div>';
+  } else {
+    box.innerHTML = hits.slice(0,8).map(c =>
+      `<a class="search-result-item" href="${c.url}">${c.name} <span>${c.cat}</span></a>`
+    ).join('');
+  }
+  box.classList.add('show');
+});
+
+document.addEventListener('click', function(e){
+  if (!e.target.closest('.hero-search')) { box.classList.remove('show'); }
+});
+
+function doSearch(){
+  const q = inp.value.trim().toLowerCase();
+  if (!q) return;
+  const hit = CALCS.find(c => c.name.toLowerCase().includes(q));
+  if (hit) window.location.href = hit.url;
+}
+
+inp.addEventListener('keydown', function(e){ if(e.key==='Enter') doSearch(); });
+</script>
+</body>
+</html>

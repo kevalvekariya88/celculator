@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Average Calculator — Calculate Mean, Median, Mode | CalcHub</title>
+  <meta name="description" content="Free average calculator. Enter a list of numbers to calculate the mean (average), median, mode, sum, range, and count.">
+  <link rel="canonical" href="https://calchub.com/math/average-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Math</a></li><li>Average Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Average Calculator</h1>
+        <p class="text-muted mb-3">Calculate the mean, median, mode, sum, range, and count for any set of numbers.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate Average</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="avg-nums">Enter Numbers <span class="hint">(separated by commas or spaces)</span></label>
+              <textarea class="form-control" id="avg-nums" rows="3" placeholder="10, 20, 30, 40, 50"></textarea>
+              <span class="error-msg" id="avg-nums-err"></span>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcAvg()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetAvg()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Statistical Results</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Mean (Average)</div>
+                  <div class="r-value" id="r-mean">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Median</div>
+                  <div class="r-value" id="r-median">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Mode</div>
+                  <div class="r-value" id="r-mode">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Sum</div>
+                  <div class="r-value" id="r-sum">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Count</div>
+                  <div class="r-value" id="r-count">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Range</div>
+                  <div class="r-value" id="r-range">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content-section mb-3">
+          <h2>Mean, Median, and Mode</h2>
+          <ul>
+            <li><strong>Mean:</strong> Sum of all values ÷ count of values</li>
+            <li><strong>Median:</strong> Middle value when numbers are sorted</li>
+            <li><strong>Mode:</strong> Most frequently occurring value</li>
+            <li><strong>Range:</strong> Largest value − Smallest value</li>
+          </ul>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="ratio-calculator.html">Ratio Calculator</a></li>
+            <li><a href="../tools/scientific-calculator.html">Scientific Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Math Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="percentage-calculator.html">Percentage</a></li>
+            <li><a href="average-calculator.html">Average</a></li>
+            <li><a href="profit-loss-calculator.html">Profit &amp; Loss</a></li>
+            <li><a href="discount-calculator.html">Discount</a></li>
+            <li><a href="ratio-calculator.html">Ratio</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcAvg() {
+  const raw = document.getElementById('avg-nums').value.trim();
+  const errEl = document.getElementById('avg-nums-err');
+  errEl.classList.remove('show');
+  if (!raw) { errEl.textContent='Enter at least one number.'; errEl.classList.add('show'); return; }
+
+  const nums = raw.split(/[\s,;]+/).map(Number).filter(function(n){ return !isNaN(n); });
+  if (!nums.length) { errEl.textContent='No valid numbers found.'; errEl.classList.add('show'); return; }
+
+  const sum  = nums.reduce(function(a,b){return a+b;},0);
+  const mean = sum / nums.length;
+  const sorted = nums.slice().sort(function(a,b){return a-b;});
+  const mid = Math.floor(sorted.length/2);
+  const median = sorted.length%2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+
+  // Mode
+  const freq = {};
+  nums.forEach(function(n){ freq[n]=(freq[n]||0)+1; });
+  const maxF = Math.max.apply(null, Object.values(freq));
+  const modes = Object.keys(freq).filter(function(k){return freq[k]===maxF;}).map(Number);
+  const modeStr = maxF===1 ? 'None' : modes.join(', ');
+
+  setText('r-mean',   fmtNum(mean));
+  setText('r-median', fmtNum(median));
+  setText('r-mode',   modeStr);
+  setText('r-sum',    fmtNum(sum));
+  setText('r-count',  nums.length);
+  setText('r-range',  fmtNum(sorted[sorted.length-1] - sorted[0]));
+  showResult();
+}
+function resetAvg() {
+  document.getElementById('avg-nums').value='';
+  document.getElementById('avg-nums-err').classList.remove('show');
+  hideResult();
+}
+</script>
+</body>
+</html>

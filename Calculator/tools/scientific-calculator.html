@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator Online — Free Full-Function Calculator | CalcHub</title>
+  <meta name="description" content="Free online scientific calculator with sin, cos, tan, log, ln, square root, power, and more. Full-function calculator for students and professionals.">
+  <link rel="canonical" href="https://calchub.com/tools/scientific-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Tools</a></li><li>Scientific Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Scientific Calculator</h1>
+        <p class="text-muted mb-3">Full-featured scientific calculator with trigonometry, logarithm, power, and memory functions.</p>
+
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Scientific Calculator</h2></div>
+          <div class="calc-body" style="padding:16px">
+            <div class="sci-calc" id="sci-calc" role="application" aria-label="Scientific Calculator">
+              <div class="sci-display">
+                <div class="sci-expr" id="sci-expr"></div>
+                <div class="sci-val" id="sci-val">0</div>
+              </div>
+              <div class="sci-buttons">
+                <!-- Row 1: functions -->
+                <button class="sci-btn fn" onclick="sciFn('sin')">sin</button>
+                <button class="sci-btn fn" onclick="sciFn('cos')">cos</button>
+                <button class="sci-btn fn" onclick="sciFn('tan')">tan</button>
+                <button class="sci-btn fn" onclick="sciFn('log')">log</button>
+                <button class="sci-btn fn" onclick="sciFn('ln')">ln</button>
+                <!-- Row 2 -->
+                <button class="sci-btn fn" onclick="sciFn('asin')">sin⁻¹</button>
+                <button class="sci-btn fn" onclick="sciFn('acos')">cos⁻¹</button>
+                <button class="sci-btn fn" onclick="sciFn('atan')">tan⁻¹</button>
+                <button class="sci-btn fn" onclick="sciFn('sqrt')">√</button>
+                <button class="sci-btn fn" onclick="sciFn('cbrt')">∛</button>
+                <!-- Row 3 -->
+                <button class="sci-btn fn" onclick="sciPush('Math.PI')">π</button>
+                <button class="sci-btn fn" onclick="sciPush('Math.E')">e</button>
+                <button class="sci-btn fn" onclick="sciPush('**2')" title="x squared">x²</button>
+                <button class="sci-btn fn" onclick="sciPush('**3')" title="x cubed">x³</button>
+                <button class="sci-btn fn" onclick="sciPush('**')" title="x to power y">xʸ</button>
+                <!-- Row 4 -->
+                <button class="sci-btn fn" onclick="sciPush('(')">( </button>
+                <button class="sci-btn fn" onclick="sciPush(')')"> )</button>
+                <button class="sci-btn fn" onclick="sciFn('abs')">|x|</button>
+                <button class="sci-btn fn" onclick="sciFn('fact')">n!</button>
+                <button class="sci-btn fn" onclick="sciPush('%')">%</button>
+                <!-- Row 5: nums + ops -->
+                <button class="sci-btn clr" onclick="sciClear()">C</button>
+                <button class="sci-btn clr" onclick="sciDel()">⌫</button>
+                <button class="sci-btn op" onclick="sciPush('/')">÷</button>
+                <button class="sci-btn op" onclick="sciPush('*')">×</button>
+                <button class="sci-btn op" onclick="sciNeg()">±</button>
+                <!-- Row 6 -->
+                <button class="sci-btn num" onclick="sciPush('7')">7</button>
+                <button class="sci-btn num" onclick="sciPush('8')">8</button>
+                <button class="sci-btn num" onclick="sciPush('9')">9</button>
+                <button class="sci-btn op" onclick="sciPush('-')">−</button>
+                <button class="sci-btn fn" onclick="sciPush('1/')">1/x</button>
+                <!-- Row 7 -->
+                <button class="sci-btn num" onclick="sciPush('4')">4</button>
+                <button class="sci-btn num" onclick="sciPush('5')">5</button>
+                <button class="sci-btn num" onclick="sciPush('6')">6</button>
+                <button class="sci-btn op" onclick="sciPush('+')">+</button>
+                <button class="sci-btn fn" onclick="sciMode()">deg</button>
+                <!-- Row 8 -->
+                <button class="sci-btn num" onclick="sciPush('1')">1</button>
+                <button class="sci-btn num" onclick="sciPush('2')">2</button>
+                <button class="sci-btn num" onclick="sciPush('3')">3</button>
+                <button class="sci-btn num span2 eq" onclick="sciEquals()" style="grid-row:span 2">=</button>
+                <!-- Row 9 -->
+                <button class="sci-btn num span2" onclick="sciPush('0')" style="grid-column:span 2">0</button>
+                <button class="sci-btn num" onclick="sciPush('.')">.</button>
+              </div>
+            </div>
+
+            <!-- Keyboard support notice -->
+            <p class="text-sm text-muted mt-2">💡 Tip: You can also type directly using your keyboard. Press Enter to calculate.</p>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>Available Functions</h2>
+          <table class="info-table">
+            <thead><tr><th>Button</th><th>Function</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>sin, cos, tan</td><td>Trigonometric functions</td><td>sin(30°) = 0.5</td></tr>
+              <tr><td>sin⁻¹, cos⁻¹, tan⁻¹</td><td>Inverse trig</td><td>asin(0.5) = 30°</td></tr>
+              <tr><td>log</td><td>Base-10 logarithm</td><td>log(100) = 2</td></tr>
+              <tr><td>ln</td><td>Natural logarithm</td><td>ln(e) = 1</td></tr>
+              <tr><td>√</td><td>Square root</td><td>√(9) = 3</td></tr>
+              <tr><td>x²</td><td>Square of x</td><td>5² = 25</td></tr>
+              <tr><td>xʸ</td><td>x to the power y</td><td>2^10 = 1024</td></tr>
+              <tr><td>n!</td><td>Factorial</td><td>5! = 120</td></tr>
+              <tr><td>π</td><td>Pi constant</td><td>≈ 3.14159</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/average-calculator.html">Average Calculator</a></li>
+            <li><a href="date-difference-calculator.html">Date Difference</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Tools</div>
+          <ul class="sidebar-list">
+            <li><a href="scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="date-difference-calculator.html">Date Difference</a></li>
+            <li><a href="time-duration-calculator.html">Time Duration</a></li>
+            <li><a href="anniversary-calculator.html">Anniversary</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+var SCI = { expr: '', val: '0', isResult: false, isDeg: true };
+
+function sciUpdate() {
+  document.getElementById('sci-expr').textContent = SCI.expr;
+  document.getElementById('sci-val').textContent  = SCI.val;
+  document.getElementById('sci-calc').querySelector('.sci-btn.fn:last-child') && null;
+  // Update deg/rad button label
+  const degBtn = document.querySelector('.sci-btn.fn[onclick="sciMode()"]');
+  if (degBtn) degBtn.textContent = SCI.isDeg ? 'deg' : 'rad';
+}
+
+function sciPush(ch) {
+  if (SCI.isResult && /[\d\.(]/.test(ch)) { SCI.expr=''; SCI.val='0'; }
+  SCI.isResult = false;
+  SCI.expr += ch;
+  SCI.val   = SCI.expr || '0';
+  sciUpdate();
+}
+
+function sciFn(fn) {
+  if (SCI.isResult) { SCI.expr = SCI.val; SCI.isResult = false; }
+  SCI.expr += fn + '(';
+  SCI.val   = SCI.expr;
+  sciUpdate();
+}
+
+function sciClear() { SCI.expr=''; SCI.val='0'; SCI.isResult=false; sciUpdate(); }
+
+function sciDel() {
+  SCI.expr = SCI.expr.slice(0,-1);
+  SCI.val  = SCI.expr || '0';
+  sciUpdate();
+}
+
+function sciNeg() {
+  if (SCI.expr && !SCI.expr.startsWith('-')) { SCI.expr = '-(' + SCI.expr + ')'; }
+  else if (SCI.expr.startsWith('-(')) { SCI.expr = SCI.expr.slice(2,-1); }
+  SCI.val = SCI.expr || '0';
+  sciUpdate();
+}
+
+function sciMode() { SCI.isDeg = !SCI.isDeg; sciUpdate(); }
+
+function factorial(n) {
+  n = Math.floor(n);
+  if (n < 0 || n > 170) return NaN;
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
+}
+
+function sciEquals() {
+  try {
+    let expr = SCI.expr;
+    // Replace constants
+    expr = expr.replace(/Math\.PI/g, String(Math.PI));
+    expr = expr.replace(/Math\.E/g, String(Math.E));
+
+    // Handle 1/x
+    expr = expr.replace(/1\//g, '1/');
+
+    // Handle degree/radian for trig
+    if (SCI.isDeg) {
+      expr = expr.replace(/\bsin\(/g, 'Math.sin(Math.PI/180*');
+      expr = expr.replace(/\bcos\(/g, 'Math.cos(Math.PI/180*');
+      expr = expr.replace(/\btan\(/g, 'Math.tan(Math.PI/180*');
+      expr = expr.replace(/\basin\(/g, '(180/Math.PI)*Math.asin(');
+      expr = expr.replace(/\bacos\(/g, '(180/Math.PI)*Math.acos(');
+      expr = expr.replace(/\batan\(/g, '(180/Math.PI)*Math.atan(');
+    } else {
+      expr = expr.replace(/\bsin\(/g,'Math.sin(').replace(/\bcos\(/g,'Math.cos(').replace(/\btan\(/g,'Math.tan(');
+      expr = expr.replace(/\basin\(/g,'Math.asin(').replace(/\bacos\(/g,'Math.acos(').replace(/\batan\(/g,'Math.atan(');
+    }
+    expr = expr.replace(/\bsqrt\(/g,'Math.sqrt(');
+    expr = expr.replace(/\bcbrt\(/g,'Math.cbrt(');
+    expr = expr.replace(/\blog\(/g,'Math.log10(');
+    expr = expr.replace(/\bln\(/g,'Math.log(');
+    expr = expr.replace(/\babs\(/g,'Math.abs(');
+    expr = expr.replace(/\bfact\(([^)]+)\)/g, function(m,p1){ return 'factorial(' + p1 + ')'; });
+    expr = expr.replace(/%/g, '/100');
+
+    // Protect against dangerous code
+    if (/[a-zA-Z]/.test(expr.replace(/Math\.(sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|log10|abs|PI|E|pow)/g,''))) {
+      throw new Error('Invalid expression');
+    }
+
+    // eslint-disable-next-line no-new-func
+    const result = Function('"use strict"; var factorial='+factorial.toString()+'; return (' + expr + ');')();
+    if (isNaN(result) || !isFinite(result)) throw new Error('Result is not finite');
+
+    const formatted = (Math.abs(result) < 1e-10 && result !== 0)
+      ? result.toExponential(6)
+      : (Number.isInteger(result) ? String(result) : parseFloat(result.toPrecision(10)).toString());
+
+    SCI.val = formatted;
+    SCI.expr = formatted;
+    SCI.isResult = true;
+  } catch(e) {
+    SCI.val = 'Error';
+    SCI.isResult = true;
+  }
+  sciUpdate();
+}
+
+// Keyboard support
+document.getElementById('sci-calc').addEventListener('keydown', function(e) {
+  const k = e.key;
+  if ('0123456789.+-*/()%'.includes(k)) { e.preventDefault(); sciPush(k); }
+  else if (k === 'Enter' || k === '=')  { e.preventDefault(); sciEquals(); }
+  else if (k === 'Backspace')            { e.preventDefault(); sciDel(); }
+  else if (k === 'Escape')               { e.preventDefault(); sciClear(); }
+});
+document.getElementById('sci-calc').setAttribute('tabindex','0');
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator — Calculate Exact Age in Years, Months &amp; Days | CalcHub</title>
+  <meta name="description" content="Free age calculator. Find your exact age in years, months, and days. Also calculates age on a future date or days until next birthday.">
+  <link rel="canonical" href="https://calchub.com/math/age-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Math</a></li><li>Age Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Age Calculator</h1>
+        <p class="text-muted mb-3">Calculate your exact age in years, months, and days from your date of birth.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate Your Age</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="dob">Date of Birth</label>
+                <input type="date" class="form-control" id="dob">
+                <span class="error-msg" id="dob-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="age-on">Age On Date <span class="hint">(defaults to today)</span></label>
+                <input type="date" class="form-control" id="age-on">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcAge()">Calculate Age</button>
+              <button class="btn btn-secondary" onclick="resetAge()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Age Details</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Age</div>
+                  <div class="r-value" id="r-age">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">In Months</div>
+                  <div class="r-value" id="r-months">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">In Days</div>
+                  <div class="r-value" id="r-days">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">In Weeks</div>
+                  <div class="r-value" id="r-weeks">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Next Birthday In</div>
+                  <div class="r-value" id="r-next-bday">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Day of Birth</div>
+                  <div class="r-value" id="r-weekday">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+        <div class="content-section mb-3">
+          <h2>How Age is Calculated</h2>
+          <p>Age is calculated by finding the difference between the date of birth and the specified date. The calculation accounts for leap years and varying month lengths to give an exact result in years, months, and days.</p>
+        </div>
+        <div class="content-section mb-3">
+          <h2>FAQs</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">How is exact age calculated?</div>
+              <div class="faq-answer">The calculator counts the difference in complete calendar years, then remaining months, then remaining days. For example, if you were born on June 15, 1995 and today is May 22, 2025, your age is 29 years, 11 months, 7 days.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Can I calculate age on a past or future date?</div>
+              <div class="faq-answer">Yes! Change the "Age On Date" field to any date — past or future. Leave it blank to calculate age as of today.</div>
+            </li>
+          </ul>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="../tools/date-difference-calculator.html">Date Difference Calculator</a></li>
+            <li><a href="../tools/anniversary-calculator.html">Anniversary Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Math Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+            <li><a href="percentage-calculator.html">Percentage</a></li>
+            <li><a href="average-calculator.html">Average</a></li>
+            <li><a href="../tools/date-difference-calculator.html">Date Difference</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+// Set default "age on" to today
+document.getElementById('age-on').valueAsDate = new Date();
+
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS_NAME = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function calcAge() {
+  const dobEl = document.getElementById('dob');
+  const errEl = document.getElementById('dob-err');
+  errEl.classList.remove('show');
+  if (!dobEl.value) { errEl.textContent='Please select your date of birth.'; errEl.classList.add('show'); return; }
+
+  const dob = new Date(dobEl.value);
+  const onVal = document.getElementById('age-on').value;
+  const on = onVal ? new Date(onVal) : new Date();
+
+  if (dob >= on) { errEl.textContent='Date of birth must be before the target date.'; errEl.classList.add('show'); return; }
+
+  let years = on.getFullYear() - dob.getFullYear();
+  let months = on.getMonth() - dob.getMonth();
+  let days = on.getDate() - dob.getDate();
+
+  if (days < 0) {
+    months--;
+    const prevMonth = new Date(on.getFullYear(), on.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) { years--; months += 12; }
+
+  const totalDays = Math.floor((on - dob) / (1000*60*60*24));
+  const totalMonths = years * 12 + months;
+  const weeks = Math.floor(totalDays / 7);
+
+  // Next birthday
+  const nextBday = new Date(on.getFullYear(), dob.getMonth(), dob.getDate());
+  if (nextBday <= on) nextBday.setFullYear(nextBday.getFullYear() + 1);
+  const daysUntilBday = Math.ceil((nextBday - on) / (1000*60*60*24));
+
+  setText('r-age',       years + ' yrs, ' + months + ' mo, ' + days + ' days');
+  setText('r-months',    fmtNum(totalMonths) + ' months');
+  setText('r-days',      fmtNum(totalDays) + ' days');
+  setText('r-weeks',     fmtNum(weeks) + ' weeks');
+  setText('r-next-bday', daysUntilBday + ' days');
+  setText('r-weekday',   DAYS[dob.getDay()] + ', ' + MONTHS_NAME[dob.getMonth()] + ' ' + dob.getDate());
+  showResult();
+}
+
+function resetAge() {
+  document.getElementById('dob').value='';
+  document.getElementById('age-on').valueAsDate = new Date();
+  document.getElementById('dob-err').classList.remove('show');
+  hideResult();
+}
+</script>
+</body>
+</html>

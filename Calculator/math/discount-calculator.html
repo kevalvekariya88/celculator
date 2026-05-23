@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Calculator — Price After Discount | CalcHub</title>
+  <meta name="description" content="Free discount calculator. Calculate the final price after discount, discount amount, or what discount percentage was applied.">
+  <link rel="canonical" href="https://calchub.com/math/discount-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Math</a></li><li>Discount Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>Discount Calculator</h1>
+        <p class="text-muted mb-3">Find the price after discount, discount amount, or original price from any two values.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate Discount</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="dc-original">Original Price (MRP)</label>
+                <div class="input-group">
+                  <input type="number" id="dc-original" placeholder="1000" min="0">
+                  <span class="input-unit">₹</span>
+                </div>
+                <span class="error-msg" id="dc-original-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dc-pct">Discount %</label>
+                <div class="input-group">
+                  <input type="number" id="dc-pct" placeholder="20" min="0" max="100" step="0.1">
+                  <span class="input-unit">%</span>
+                </div>
+                <span class="error-msg" id="dc-pct-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcDiscount()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetDiscount()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">Discount Results</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Final Price</div>
+                  <div class="r-value" id="r-final">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Discount Amount</div>
+                  <div class="r-value" id="r-discount">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">You Save</div>
+                  <div class="r-value" id="r-save">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reverse: Find original price -->
+        <div class="calc-box mt-2">
+          <div class="calc-box-header"><h2>Find Original Price from Discounted Price</h2></div>
+          <div class="calc-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="dc2-final">Discounted Price</label>
+                <div class="input-group">
+                  <input type="number" id="dc2-final" placeholder="800" min="0">
+                  <span class="input-unit">₹</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dc2-pct">Discount %</label>
+                <div class="input-group">
+                  <input type="number" id="dc2-pct" placeholder="20" min="0" max="99.99" step="0.1">
+                  <span class="input-unit">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcOriginal()">Find Original Price</button>
+              <button class="btn btn-secondary" onclick="resetOriginal()">Reset</button>
+            </div>
+            <div class="result-section" id="result2">
+              <div class="result-grid" style="grid-template-columns:1fr 1fr">
+                <div class="result-item highlight">
+                  <div class="r-label">Original Price</div>
+                  <div class="r-value" id="r2-original">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Discount Amount</div>
+                  <div class="r-value" id="r2-discount">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+        <div class="content-section mb-3">
+          <h2>Discount Formulas</h2>
+          <div class="formula-box">
+            Discounted Price = Original × (1 − Discount% / 100)<br>
+            Discount Amount  = Original × Discount% / 100<br>
+            Original Price   = Discounted Price / (1 − Discount% / 100)
+          </div>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="profit-loss-calculator.html">Profit &amp; Loss</a></li>
+            <li><a href="../finance/gst-calculator.html">GST Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Math Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="percentage-calculator.html">Percentage</a></li>
+            <li><a href="discount-calculator.html">Discount</a></li>
+            <li><a href="profit-loss-calculator.html">Profit &amp; Loss</a></li>
+            <li><a href="ratio-calculator.html">Ratio</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcDiscount() {
+  if (!validateForm([
+    {id:'dc-original', min:0, label:'Original price'},
+    {id:'dc-pct',      min:0, max:100, label:'Discount %'}
+  ])) return;
+  const orig = sf(document.getElementById('dc-original').value);
+  const pct  = sf(document.getElementById('dc-pct').value);
+  const disc = orig * pct / 100;
+  const final = orig - disc;
+  setText('r-final',   '₹ ' + fmtNum(final));
+  setText('r-discount','₹ ' + fmtNum(disc));
+  setText('r-save',    '₹ ' + fmtNum(disc) + ' (' + pct + '% off)');
+  showResult();
+}
+function resetDiscount() {
+  ['dc-original','dc-pct'].forEach(function(id){
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('is-error');}
+    const e=document.getElementById(id+'-err');if(e)e.classList.remove('show');
+  });
+  hideResult();
+}
+function calcOriginal() {
+  const final = sf(document.getElementById('dc2-final').value);
+  const pct   = sf(document.getElementById('dc2-pct').value);
+  if (!final || pct >= 100) return;
+  const original = final / (1 - pct / 100);
+  const disc = original - final;
+  setText('r2-original', '₹ ' + fmtNum(original));
+  setText('r2-discount', '₹ ' + fmtNum(disc));
+  showResult('result2');
+}
+function resetOriginal() {
+  document.getElementById('dc2-final').value='';
+  document.getElementById('dc2-pct').value='';
+  hideResult('result2');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator — Check Body Mass Index Online | CalcHub</title>
+  <meta name="description" content="Free BMI calculator. Calculate your Body Mass Index, check your weight category (underweight, normal, overweight, obese), and understand what it means.">
+  <link rel="canonical" href="https://calchub.com/health/bmi-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator","description":"Calculate Body Mass Index","applicationCategory":"HealthApplication","isAccessibleForFree":true}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Health</a></li><li>BMI Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>BMI Calculator</h1>
+        <p class="text-muted mb-3">Calculate your Body Mass Index (BMI) and find out your weight category.</p>
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate BMI</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label">Unit System</label>
+              <div style="display:flex;gap:20px;margin-top:4px">
+                <label style="cursor:pointer;display:flex;gap:6px;align-items:center"><input type="radio" name="bmi-unit" value="metric" checked onchange="toggleBMIUnit()"> Metric (kg, cm)</label>
+                <label style="cursor:pointer;display:flex;gap:6px;align-items:center"><input type="radio" name="bmi-unit" value="imperial" onchange="toggleBMIUnit()"> Imperial (lbs, ft/in)</label>
+              </div>
+            </div>
+
+            <!-- Metric inputs -->
+            <div id="metric-inputs">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="bmi-weight-kg">Weight</label>
+                  <div class="input-group">
+                    <input type="number" id="bmi-weight-kg" placeholder="70" min="1" max="500" step="0.1">
+                    <span class="input-unit">kg</span>
+                  </div>
+                  <span class="error-msg" id="bmi-weight-kg-err"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bmi-height-cm">Height</label>
+                  <div class="input-group">
+                    <input type="number" id="bmi-height-cm" placeholder="170" min="50" max="300" step="0.5">
+                    <span class="input-unit">cm</span>
+                  </div>
+                  <span class="error-msg" id="bmi-height-cm-err"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Imperial inputs -->
+            <div id="imperial-inputs" style="display:none">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="bmi-weight-lbs">Weight</label>
+                  <div class="input-group">
+                    <input type="number" id="bmi-weight-lbs" placeholder="154" min="1" max="1100">
+                    <span class="input-unit">lbs</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Height</label>
+                  <div style="display:flex;gap:8px">
+                    <div class="input-group">
+                      <input type="number" id="bmi-ft" placeholder="5" min="1" max="9" style="width:60px">
+                      <span class="input-unit">ft</span>
+                    </div>
+                    <div class="input-group">
+                      <input type="number" id="bmi-in" placeholder="7" min="0" max="11">
+                      <span class="input-unit">in</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bmi-age">Age <span class="hint">(for context)</span></label>
+              <div class="input-group">
+                <input type="number" id="bmi-age" placeholder="30" min="2" max="120">
+                <span class="input-unit">years</span>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcBMI()">Calculate BMI</button>
+              <button class="btn btn-secondary" onclick="resetBMI()">Reset</button>
+            </div>
+
+            <div class="result-section" id="result-section">
+              <div class="result-label">BMI Results</div>
+              <div class="result-grid">
+                <div class="result-item highlight" id="bmi-result-card">
+                  <div class="r-label">Your BMI</div>
+                  <div class="r-value" id="r-bmi">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Category</div>
+                  <div class="r-value" id="r-category">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Healthy Weight Range</div>
+                  <div class="r-value" id="r-healthy">—</div>
+                </div>
+              </div>
+              <!-- BMI Scale bar -->
+              <div style="margin-top:16px">
+                <div style="font-size:.78rem;font-weight:700;color:#616161;margin-bottom:6px">BMI SCALE</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:.72rem;text-align:center">
+                  <div style="background:#2196F3;color:#fff;padding:6px 4px;border-radius:4px"><strong>Underweight</strong><br>&lt; 18.5</div>
+                  <div style="background:#4CAF50;color:#fff;padding:6px 4px;border-radius:4px"><strong>Normal</strong><br>18.5 – 24.9</div>
+                  <div style="background:#FF9800;color:#fff;padding:6px 4px;border-radius:4px"><strong>Overweight</strong><br>25 – 29.9</div>
+                  <div style="background:#F44336;color:#fff;padding:6px 4px;border-radius:4px"><strong>Obese</strong><br>≥ 30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>What is BMI?</h2>
+          <p><strong>Body Mass Index (BMI)</strong> is a number calculated from a person's weight and height. It provides a reliable indicator of body fatness for most people and is used to screen for weight categories that may lead to health problems.</p>
+          <h3>BMI Formula</h3>
+          <div class="formula-box">
+            BMI = Weight (kg) / [Height (m)]²<br><br>
+            Imperial: BMI = 703 × Weight (lbs) / [Height (in)]²
+          </div>
+          <h3>BMI Categories (WHO)</h3>
+          <table class="info-table mt-2">
+            <thead><tr><th>BMI Range</th><th>Category</th><th>Health Risk</th></tr></thead>
+            <tbody>
+              <tr><td>Below 18.5</td><td>Underweight</td><td>Nutritional deficiency</td></tr>
+              <tr><td>18.5 – 24.9</td><td>Normal Weight</td><td>Low risk</td></tr>
+              <tr><td>25.0 – 29.9</td><td>Overweight</td><td>Moderate risk</td></tr>
+              <tr><td>30.0 – 34.9</td><td>Obese Class I</td><td>High risk</td></tr>
+              <tr><td>35.0 – 39.9</td><td>Obese Class II</td><td>Very high risk</td></tr>
+              <tr><td>40 and above</td><td>Obese Class III</td><td>Extremely high risk</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>FAQs</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">Is BMI accurate for everyone?</div>
+              <div class="faq-answer">BMI is a useful screening tool but has limitations. It may overestimate body fat in athletes (who have high muscle mass) and underestimate it in older adults. It also doesn't account for fat distribution, sex, or ethnicity. Always consult a healthcare professional for a comprehensive assessment.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">What is considered healthy BMI for Indians?</div>
+              <div class="faq-answer">For Asian populations including Indians, health organisations sometimes use a lower threshold: Overweight = BMI ≥ 23, Obese = BMI ≥ 27.5. This is because Asians tend to have higher body fat percentage at lower BMIs than Caucasians.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">How can I reduce my BMI?</div>
+              <div class="faq-answer">To lower your BMI: maintain a balanced diet with calorie deficit, increase physical activity (150+ minutes of moderate exercise per week), stay hydrated, get adequate sleep (7–9 hours), and manage stress. Consult a nutritionist for a personalised plan.</div>
+            </li>
+          </ul>
+        </div>
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="bmr-calculator.html">BMR Calculator</a></li>
+            <li><a href="calories-calculator.html">Calories Calculator (TDEE)</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Health Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="bmr-calculator.html">BMR Calculator</a></li>
+            <li><a href="calories-calculator.html">Calories Calculator</a></li>
+          </ul>
+        </div>
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function toggleBMIUnit() {
+  const unit = document.querySelector('input[name="bmi-unit"]:checked').value;
+  document.getElementById('metric-inputs').style.display = unit==='metric' ? 'block' : 'none';
+  document.getElementById('imperial-inputs').style.display = unit==='imperial' ? 'block' : 'none';
+}
+
+function calcBMI() {
+  const unit = document.querySelector('input[name="bmi-unit"]:checked').value;
+  let weight, heightM;
+
+  if (unit === 'metric') {
+    const wEl = document.getElementById('bmi-weight-kg');
+    const hEl = document.getElementById('bmi-height-cm');
+    const wErr = document.getElementById('bmi-weight-kg-err');
+    const hErr = document.getElementById('bmi-height-cm-err');
+    [wEl,hEl].forEach(function(e){e.classList.remove('is-error');});
+    [wErr,hErr].forEach(function(e){e.classList.remove('show');});
+    let ok = true;
+    if (!wEl.value || sf(wEl.value)<=0) { wEl.classList.add('is-error'); wErr.textContent='Enter weight.'; wErr.classList.add('show'); ok=false; }
+    if (!hEl.value || sf(hEl.value)<=0) { hEl.classList.add('is-error'); hErr.textContent='Enter height.'; hErr.classList.add('show'); ok=false; }
+    if (!ok) return;
+    weight = sf(wEl.value);
+    heightM = sf(hEl.value) / 100;
+  } else {
+    const lbs = sf(document.getElementById('bmi-weight-lbs').value);
+    const ft  = sf(document.getElementById('bmi-ft').value);
+    const inch = sf(document.getElementById('bmi-in').value);
+    weight = lbs * 0.453592;
+    heightM = (ft * 12 + inch) * 0.0254;
+  }
+
+  if (weight <= 0 || heightM <= 0) { alert('Please enter valid weight and height.'); return; }
+
+  const bmi = weight / (heightM * heightM);
+  const heightCm = heightM * 100;
+  const minHealthyKg = 18.5 * heightM * heightM;
+  const maxHealthyKg = 24.9 * heightM * heightM;
+
+  let category, color;
+  if      (bmi < 18.5) { category='Underweight';       color='#2196F3'; }
+  else if (bmi < 25)   { category='Normal Weight';      color='#4CAF50'; }
+  else if (bmi < 30)   { category='Overweight';         color='#FF9800'; }
+  else if (bmi < 35)   { category='Obese Class I';      color='#F44336'; }
+  else if (bmi < 40)   { category='Obese Class II';     color='#b71c1c'; }
+  else                 { category='Obese Class III';    color='#880e4f'; }
+
+  setText('r-bmi',      bmi.toFixed(1));
+  setText('r-category', category);
+  setText('r-healthy',  fmtNum(minHealthyKg) + ' – ' + fmtNum(maxHealthyKg) + ' kg');
+
+  const card = document.getElementById('bmi-result-card');
+  card.style.background = color;
+  card.style.borderColor = color;
+  showResult();
+}
+
+function resetBMI() {
+  ['bmi-weight-kg','bmi-height-cm','bmi-weight-lbs','bmi-ft','bmi-in','bmi-age'].forEach(function(id){
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('is-error');}
+  });
+  ['bmi-weight-kg-err','bmi-height-cm-err'].forEach(function(id){
+    const e=document.getElementById(id);if(e)e.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIP Calculator — Calculate Mutual Fund SIP Returns | CalcHub</title>
+  <meta name="description" content="Free SIP calculator to calculate returns on your Systematic Investment Plan. Find out how much your monthly SIP will grow over time with compounding.">
+  <link rel="canonical" href="https://calchub.com/finance/sip-calculator.html">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SIP Calculator","description":"Calculate mutual fund SIP returns","applicationCategory":"FinanceApplication","isAccessibleForFree":true}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Finance</a></li><li>SIP Calculator</li></ol></div>
+</nav>
+<div class="container"><div class="ad-placeholder ad-banner" aria-hidden="true">Advertisement</div></div>
+<main class="main-content" id="main">
+  <div class="container">
+    <div class="page-grid">
+      <div>
+        <h1>SIP Calculator</h1>
+        <p class="text-muted mb-3">Calculate the future value of your Systematic Investment Plan (SIP) in mutual funds.</p>
+
+        <div class="calc-box">
+          <div class="calc-box-header"><h2>Calculate SIP Returns</h2></div>
+          <div class="calc-body">
+            <div class="form-group">
+              <label class="form-label" for="monthly">Monthly Investment <span class="hint">(₹)</span></label>
+              <div class="input-group">
+                <input type="number" id="monthly" placeholder="5000" min="100" max="10000000">
+                <span class="input-unit">₹/mo</span>
+              </div>
+              <span class="error-msg" id="monthly-err"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="sip-rate">Expected Return <span class="hint">(% p.a.)</span></label>
+                <div class="input-group">
+                  <input type="number" id="sip-rate" placeholder="12" min="1" max="50" step="0.1">
+                  <span class="input-unit">% p.a.</span>
+                </div>
+                <span class="error-msg" id="sip-rate-err"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sip-years">Investment Duration <span class="hint">(years)</span></label>
+                <div class="input-group">
+                  <input type="number" id="sip-years" placeholder="10" min="1" max="50">
+                  <span class="input-unit">Yrs</span>
+                </div>
+                <span class="error-msg" id="sip-years-err"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="calcSIP()">Calculate</button>
+              <button class="btn btn-secondary" onclick="resetSIP()">Reset</button>
+            </div>
+            <div class="result-section" id="result-section">
+              <div class="result-label">SIP Returns Estimate</div>
+              <div class="result-grid">
+                <div class="result-item highlight">
+                  <div class="r-label">Future Value</div>
+                  <div class="r-value" id="r-fv">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Invested</div>
+                  <div class="r-value" id="r-invested">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Wealth Gained</div>
+                  <div class="r-value" id="r-wealth">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Return on Investment</div>
+                  <div class="r-value" id="r-roi">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">Total Months</div>
+                  <div class="r-value" id="r-months">—</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-label">In Readable Form</div>
+                  <div class="r-value" id="r-readable">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-placeholder ad-rect" aria-hidden="true">Advertisement</div>
+
+        <div class="content-section mb-3">
+          <h2>What is SIP?</h2>
+          <p>A <strong>Systematic Investment Plan (SIP)</strong> is a method of investing a fixed amount of money at regular intervals (usually monthly) in a mutual fund. SIPs use the power of compounding and rupee cost averaging to build wealth over time.</p>
+
+          <h3>SIP Formula</h3>
+          <div class="formula-box">
+            FV = P × [(1 + r)^n − 1] / r × (1 + r)<br><br>
+            Where:<br>
+            FV = Future value of the investment<br>
+            P  = Monthly SIP amount<br>
+            r  = Monthly rate of return (Annual return ÷ 12 ÷ 100)<br>
+            n  = Total number of months
+          </div>
+
+          <h3>Benefits of SIP</h3>
+          <ul>
+            <li><strong>Rupee Cost Averaging:</strong> You buy more units when prices are low and fewer when prices are high.</li>
+            <li><strong>Power of Compounding:</strong> Returns earned generate further returns over time.</li>
+            <li><strong>Disciplined Investing:</strong> Automates savings and reduces emotional investing decisions.</li>
+            <li><strong>Flexibility:</strong> You can start with as little as ₹500 per month.</li>
+          </ul>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>SIP vs Lump Sum</h2>
+          <table class="info-table">
+            <thead><tr><th>Feature</th><th>SIP</th><th>Lump Sum</th></tr></thead>
+            <tbody>
+              <tr><td>Investment frequency</td><td>Monthly</td><td>One time</td></tr>
+              <tr><td>Risk</td><td>Lower (averaged)</td><td>Higher (timing risk)</td></tr>
+              <tr><td>Best for</td><td>Salaried investors</td><td>Windfall/bonus</td></tr>
+              <tr><td>Minimum amount</td><td>₹500/month</td><td>₹1,000+</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-section mb-3">
+          <h2>Frequently Asked Questions</h2>
+          <ul class="faq-list">
+            <li class="faq-item">
+              <div class="faq-question">What is a good SIP return rate to assume?</div>
+              <div class="faq-answer">For Indian equity mutual funds, a long-term average return of 10–15% per annum is commonly used for planning. Large-cap funds historically return around 10–12%, while mid/small-cap funds may return 12–15% over the long term. However, past returns do not guarantee future performance.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">How long should I continue a SIP?</div>
+              <div class="faq-answer">The longer the better, due to compounding. A SIP of 15–20+ years can generate significantly higher returns compared to a 5-year SIP with the same monthly amount, even at the same expected return rate.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Can I pause or stop my SIP?</div>
+              <div class="faq-answer">Yes. Most fund houses allow you to pause, skip, or stop a SIP without any penalty. However, stopping early reduces the compounding benefit.</div>
+            </li>
+            <li class="faq-item">
+              <div class="faq-question">Are SIP returns taxable?</div>
+              <div class="faq-answer">Yes. For equity funds, gains held for more than 1 year are taxed at 10% (LTCG) above ₹1 lakh. Gains under 1 year are taxed at 15% (STCG). Debt fund gains are added to your income and taxed at your applicable slab rate.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h2>Related Calculators</h2>
+          <ul class="related-links">
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+            <li><a href="rd-calculator.html">RD Calculator</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="ad-placeholder ad-sidebar" aria-hidden="true">Advertisement</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Finance Calculators</div>
+          <ul class="sidebar-list">
+            <li><a href="emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="fd-calculator.html">FD Calculator</a></li>
+            <li><a href="rd-calculator.html">RD Calculator</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+            <li><a href="income-tax-calculator.html">Income Tax</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/main.js"></script>
+<script>
+function calcSIP() {
+  if (!validateForm([
+    {id:'monthly',   min:100,  label:'Monthly investment'},
+    {id:'sip-rate',  min:1, max:50, label:'Expected return'},
+    {id:'sip-years', min:1, max:50, label:'Duration'}
+  ])) return;
+
+  const P = sf(document.getElementById('monthly').value);
+  const annReturn = sf(document.getElementById('sip-rate').value);
+  const years = sf(document.getElementById('sip-years').value);
+  const n = years * 12;
+  const r = annReturn / 12 / 100;
+
+  const fv = P * (Math.pow(1 + r, n) - 1) / r * (1 + r);
+  const invested = P * n;
+  const wealth = fv - invested;
+  const roi = (wealth / invested) * 100;
+
+  setText('r-fv',      '₹ ' + fmtNum(fv));
+  setText('r-invested','₹ ' + fmtNum(invested));
+  setText('r-wealth',  '₹ ' + fmtNum(wealth));
+  setText('r-roi',     roi.toFixed(1) + '%');
+  setText('r-months',  n + ' months');
+  setText('r-readable', fmtReadable(fv));
+  showResult();
+}
+function resetSIP() {
+  ['monthly','sip-rate','sip-years'].forEach(function(id) {
+    const el = document.getElementById(id); if(el){el.value='';el.classList.remove('is-error');}
+    const e = document.getElementById(id+'-err'); if(e) e.classList.remove('show');
+  });
+  hideResult();
+}
+</script>
+</body>
+</html>
